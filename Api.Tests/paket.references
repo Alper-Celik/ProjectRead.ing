@@ -1,0 +1,6 @@
+Microsoft.AspNetCore.Mvc.Testing
+Microsoft.EntityFrameworkCore
+Microsoft.EntityFrameworkCore.Relational
+TUnit
+TUnit.AspNetCore
+ZeroQL
