@@ -5,12 +5,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later OR Apache-2.0
 -->
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <OutputType>Exe</OutputType>
     <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
-    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+    <!-- <EnableDefaultContentItems>false</EnableDefaultContentItems> -->
     <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
   </PropertyGroup>
   <ItemGroup>

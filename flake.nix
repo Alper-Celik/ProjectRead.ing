@@ -37,6 +37,7 @@
               dotnet = (
                 with pkgs.dotnetCorePackages;
                 combinePackages [
+                  sdk_11_0
                   sdk_10_0
                 ]
               );
@@ -75,9 +76,9 @@
                   extensions = exts: [
                     exts.system_stats
                   ];
-                  initialScript.before = ''
-                    CREATE EXTENSION system_stats;
-                  '';
+                  # initialScript.before = ''
+                  #   CREATE EXTENSION system_stats;
+                  # '';
                   enable = true;
                 };
 
