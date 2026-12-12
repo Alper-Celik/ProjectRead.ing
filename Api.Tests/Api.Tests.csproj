@@ -10,8 +10,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later OR Apache-2.0
     <Nullable>enable</Nullable>
     <OutputType>Exe</OutputType>
     <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
-    <!-- <EnableDefaultContentItems>false</EnableDefaultContentItems> -->
-    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+    <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="obj\ZeroQL\**\*.cs" />
