@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Alper Çelik <alper@alper-celik.dev>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later OR Apache-2.0
+
+# MSBuild passes the paket closure transitively; with strict deps the
+# compiler sees only the direct ones and the global usings fail to resolve.
+# Flip back per target once the deps lists carry every package they use.
+common --@rules_dotnet//dotnet/settings:strict_deps=False

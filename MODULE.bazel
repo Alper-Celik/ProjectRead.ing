@@ -1,0 +1,94 @@
+# SPDX-FileCopyrightText: 2026 Alper Çelik <alper@alper-celik.dev>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later OR Apache-2.0
+
+# Mostly Ai Generated - Start
+module(
+    name = "project_reading",
+    version = "0.0.0",
+)
+
+bazel_dep(name = "rules_nixpkgs_core", version = "0.14.2")
+
+# Imports flake outputs from nix/flake.nix: what the build needs from nix
+# lives in that flake, so packaging the app inside nix builds the outputs
+# it already declares.
+rules_nixpkgs = use_extension("@rules_nixpkgs_core//extensions:rules_nixpkgs.bzl", "rules_nixpkgs")
+rules_nixpkgs.flake_package(
+    name = "hello",
+    nix_flake_file = "//nix:flake.nix",
+    nix_flake_lock_file = "//nix:flake.lock",
+    package = "hello",
+)
+use_repo(rules_nixpkgs, "dotnet_sdk_store", "hello")
+
+bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "rules_dotnet", version = "0.23.0")
+
+# Mostly Ai Generated - Start
+# The BCR-provided module (upstream release tarball as published by the
+# registry; no hand-maintained url/integrity here) patched with four
+# upstream-able fixes: plain file copies become native symlink actions (the
+# generated shell script needs coreutils a sandbox does not carry on NixOS,
+# and a plain copy needs none; the script stays for files that need their
+# executable bit set); the Roslyn analyzer variant every NuGet package ships
+# is picked by its newest version, as the SDK does, because upstream keys the
+# variants by a constant and then takes the lowest, losing generator features
+# Mapperly needs for required members; the compiler wrapper uses a bash
+# parameter expansion instead of coreutils basename; and dotnet_repositories
+# accepts an already-extracted local SDK (local_sdk_file) instead of
+# downloading one. Drop each with its upstream fix.
+# Mostly Ai Generated - End
+single_version_override(
+    module_name = "rules_dotnet",
+    patch_strip = 1,
+    patches = [
+        "//:bazel_dotnet_patches/rules_dotnet-symlink-copies.patch",
+        "//:bazel_dotnet_patches/rules_dotnet-newest-roslyn-analyzers.patch",
+        "//:bazel_dotnet_patches/rules_dotnet-nixos-compiler-wrapper.patch",
+        "//:bazel_dotnet_patches/rules_dotnet-local-sdk.patch",
+    ],
+    version = "0.23.0",
+)
+
+rules_nixpkgs.flake_package(
+    name = "dotnet_sdk_store",
+    nix_flake_file = "//nix:flake.nix",
+    nix_flake_lock_file = "//nix:flake.lock",
+    package = "dotnet-sdk",
+)
+
+# The nix SDK tree wrapped by rules_dotnet's own repository rule: its
+# generated BUILD carries the filegroups, the import_dll targets and the
+# dotnet_toolchain, so none of that is copied into this repo. local_sdk_file
+# is the one seam this module adds to dotnet_repositories.
+dotnet_sdk_repos = use_repo_rule("@rules_dotnet//dotnet:repositories.bzl", "dotnet_repositories")
+
+dotnet_sdk_repos(
+    name = "dotnet_sdk",
+    csharp_default_version = "15.0",
+    dotnet_version = "11.0.100",
+    fsharp_default_version = "11.0",
+    local_sdk_file = "@dotnet_sdk_store//:share/dotnet/dotnet",
+    platform = "x86_64-unknown-linux-gnu",
+    runtime_tfm = "net11.0",
+    runtime_version = "11.0.0",
+)
+
+# NuGet packages straight from the paket lockfile; no generated deps/ tree.
+paket = use_extension("@rules_dotnet//dotnet:paket.bzl", "paket")
+paket.parse(
+    dependencies = "//:paket.dependencies",
+    lock = "//:paket.lock",
+)
+use_repo(paket, "paket.main")
+
+# The nix-built SDK compiles everything, rules_dotnet's own tools included:
+# root-module registrations win over the SDK its own module downloads.
+register_toolchains(
+    "//:nix_dotnet_x86_64",
+    "//:nix_dotnet_bootstrap_x86_64",
+    "//:nix_dotnet_arm64",
+    "//:nix_dotnet_bootstrap_arm64",
+)
+# Mostly Ai Generated - End
