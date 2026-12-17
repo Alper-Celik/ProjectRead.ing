@@ -54,6 +54,7 @@
             packages = with pkgs; [
               dotnet-sdk
               bazel_9
+              bazel-buildtools
               nodejs_22
               reuse
               just

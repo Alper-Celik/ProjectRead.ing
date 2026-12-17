@@ -1,0 +1,888 @@
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+type Query {
+  "Fetches an object given its ID."
+  node("ID of the object." id: ID!): Node @cost(weight: "10")
+  "Lookup nodes by a list of IDs."
+  nodes("The list of node IDs." ids: [ID!]!): [Node]! @cost(weight: "10")
+  currentUser: User! @authorize(policy: "PermissionBits_64") @cost(weight: "10")
+  registerInfo: RegisterInfo! @allowAnonymous @cost(weight: "10")
+  fileRecords(
+    "Returns the first _n_ elements from the list."
+    first: Int
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+    "Returns the last _n_ elements from the list."
+    last: Int
+    "Returns the elements in the list that come before the specified cursor."
+    before: String
+    where: FileRecordFilterInput @cost(weight: "10")
+    order: [FileRecordSortInput!] @cost(weight: "10")
+  ): FileRecordConnection!
+    @authorize(policy: "PermissionBits_256")
+    @listSize(
+      assumedSize: 50
+      slicingArguments: ["first", "last"]
+      slicingArgumentDefaultValue: 10
+      sizedFields: ["edges", "nodes"]
+    )
+    @cost(weight: "10")
+  authors(
+    "Returns the first _n_ elements from the list."
+    first: Int
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+    "Returns the last _n_ elements from the list."
+    last: Int
+    "Returns the elements in the list that come before the specified cursor."
+    before: String
+    filter: AuthorFilterInput
+    order: [AuthorSortInput!] @cost(weight: "10")
+  ): AuthorConnection!
+    @authorize(policy: "PermissionBits_4")
+    @listSize(
+      assumedSize: 50
+      slicingArguments: ["first", "last"]
+      slicingArgumentDefaultValue: 10
+      sizedFields: ["edges", "nodes"]
+    )
+    @cost(weight: "10")
+  tags(
+    "Returns the first _n_ elements from the list."
+    first: Int
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+    "Returns the last _n_ elements from the list."
+    last: Int
+    "Returns the elements in the list that come before the specified cursor."
+    before: String
+    filter: TagFilterInput
+    order: [TagSortInput!] @cost(weight: "10")
+  ): TagConnection!
+    @authorize(policy: "PermissionBits_16")
+    @listSize(
+      assumedSize: 50
+      slicingArguments: ["first", "last"]
+      slicingArgumentDefaultValue: 10
+      sizedFields: ["edges", "nodes"]
+    )
+    @cost(weight: "10")
+  works(
+    "Returns the first _n_ elements from the list."
+    first: Int
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+    "Returns the last _n_ elements from the list."
+    last: Int
+    "Returns the elements in the list that come before the specified cursor."
+    before: String
+    filter: WorkFilterInput
+    order: [WorkSortInput!] @cost(weight: "10")
+  ): WorkConnection!
+    @authorize(policy: "PermissionBits_1")
+    @listSize(
+      assumedSize: 50
+      slicingArguments: ["first", "last"]
+      slicingArgumentDefaultValue: 10
+      sizedFields: ["edges", "nodes"]
+    )
+    @cost(weight: "10")
+}
+
+type Mutation {
+  loginTheInstanceService(input: LoginInstanceServiceInput!): LoginInstanceServicePayload!
+    @allowAnonymous
+    @cost(weight: "10")
+  loginMutation(input: LoginInput!): LoginPayload!
+    @allowAnonymous
+    @cost(weight: "10")
+  registerMutation(input: RegisterInput!): LoginPayload!
+    @allowAnonymous
+    @cost(weight: "10")
+  addFileRecord(input: AddFileRecordInput!): AddFileRecordPayload!
+    @authorize(policy: "PermissionBits_512")
+    @cost(weight: "10")
+  addFileRecordWithFile(input: AddFileRecordInput!, file: Upload!): AddFileRecordWithFilePayload!
+    @authorize(policy: "PermissionBits_512")
+    @cost(weight: "10")
+  uploadFileRecordContent(input: UploadFileRecordContentInput!, file: Upload!): UploadFileRecordContentPayload!
+    @authorize(policy: "PermissionBits_512")
+    @cost(weight: "10")
+  addAuthor(input: AddAuthorInput!): AddAuthorPayload!
+    @authorize(policy: "PermissionBits_8")
+    @cost(weight: "10")
+  addTag(input: AddTagInput!): AddTagPayload!
+    @authorize(policy: "PermissionBits_32")
+    @cost(weight: "10")
+  addWork(input: AddWorkInput!): AddWorkPayload!
+    @authorize(policy: "PermissionBits_2")
+    @cost(weight: "10")
+  updateAuthor(input: UpdateAuthorInput!): UpdateAuthorPayload!
+    @authorize(policy: "PermissionBits_12")
+    @cost(weight: "10")
+  updateTag(input: UpdateTagInput!): UpdateTagPayload!
+    @authorize(policy: "PermissionBits_48")
+    @cost(weight: "10")
+  updateWork(input: UpdateWorkInput!): UpdateWorkPayload!
+    @authorize(policy: "PermissionBits_3")
+    @cost(weight: "10")
+}
+
+type AddAuthorPayload {
+  author: Author!
+}
+
+type AddFileRecordPayload {
+  fileRecord: FileRecord
+  errors: [AddFileRecordError!]
+}
+
+type AddFileRecordWithFilePayload {
+  fileRecord: FileRecord
+  errors: [AddFileRecordWithFileError!]
+}
+
+type AddTagPayload {
+  tag: Tag
+  errors: [AddTagError!]
+}
+
+type AddWorkPayload {
+  work: Work
+  errors: [AddWorkError!]
+}
+
+type Author implements Node {
+  works(
+    "Returns the first _n_ elements from the list."
+    first: Int
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+    "Returns the last _n_ elements from the list."
+    last: Int
+    "Returns the elements in the list that come before the specified cursor."
+    before: String
+    filter: WorkFilterInput
+    order: [WorkSortInput!] @cost(weight: "10")
+  ): WorkConnection!
+    @authorize(policy: "PermissionBits_1")
+    @listSize(
+      assumedSize: 50
+      slicingArguments: ["first", "last"]
+      slicingArgumentDefaultValue: 10
+      sizedFields: ["edges", "nodes"]
+    )
+    @cost(weight: "10")
+  id: ID!
+  rowVersion: Int!
+  metadataAddedAt: DateTime!
+  metadataUpdatedAt: DateTime!
+  firstName: String
+  lastName: String
+  displayName: String!
+  penNames: [String!]!
+}
+
+"A connection to a list of items."
+type AuthorConnection {
+  "A list of edges."
+  edges: [AuthorEdge!]
+  "A flattened list of the nodes"
+  nodes: [Author!]
+  "Information to aid in pagination."
+  pageInfo: PageInfo!
+  "Identifies the total count of items in the connection."
+  totalCount: Int! @cost(weight: "10")
+}
+
+type AuthorEdge {
+  "The item at the end of the edge."
+  node: Author!
+  "A cursor for use in pagination."
+  cursor: String!
+}
+
+type DomainError implements Error {
+  message: String!
+  code: String!
+}
+
+type FileRecord implements Node {
+  sha256: String! @authorize(policy: "PermissionBits_256")
+  id: ID!
+  rowVersion: Int!
+  metadataAddedAt: DateTime!
+  metadataUpdatedAt: DateTime!
+  fileKind: FileKind!
+  fileProviderBackendConfigId: UUID!
+  uploaded: Boolean!
+  originalFileName: String
+  contentType: String!
+  sizeBytes: Long!
+}
+
+"A connection to a list of items."
+type FileRecordConnection {
+  "A list of edges."
+  edges: [FileRecordEdge!]
+  "A flattened list of the nodes"
+  nodes: [FileRecord!]
+  "Information to aid in pagination."
+  pageInfo: PageInfo!
+  "Identifies the total count of items in the connection."
+  totalCount: Int! @cost(weight: "10")
+}
+
+type FileRecordEdge {
+  "The item at the end of the edge."
+  node: FileRecord!
+  "A cursor for use in pagination."
+  cursor: String!
+}
+
+type LoginInstanceServicePayload {
+  token: String!
+}
+
+type LoginPayload {
+  user: User!
+  token: String!
+}
+
+"A cursor that points to a specific page."
+type PageCursor {
+  "The page number."
+  page: Int!
+  "The cursor."
+  cursor: String!
+}
+
+"Information about pagination in a connection."
+type PageInfo {
+  "Indicates whether more edges exist following the set defined by the clients arguments."
+  hasNextPage: Boolean!
+  "Indicates whether more edges exist prior the set defined by the clients arguments."
+  hasPreviousPage: Boolean!
+  "When paginating backwards, the cursor to continue."
+  startCursor: String
+  "When paginating forwards, the cursor to continue."
+  endCursor: String
+  "A list of cursors to continue paginating forwards."
+  forwardCursors: [PageCursor!]!
+  "A list of cursors to continue paginating backwards."
+  backwardCursors: [PageCursor!]!
+}
+
+type RegisterInfo {
+  canRegisterAsAdmin: Boolean!
+}
+
+type Tag implements Node {
+  works(
+    "Returns the first _n_ elements from the list."
+    first: Int
+    "Returns the elements in the list that come after the specified cursor."
+    after: String
+    "Returns the last _n_ elements from the list."
+    last: Int
+    "Returns the elements in the list that come before the specified cursor."
+    before: String
+    filter: WorkFilterInput
+    order: [WorkSortInput!] @cost(weight: "10")
+  ): WorkConnection!
+    @authorize(policy: "PermissionBits_1")
+    @listSize(
+      assumedSize: 50
+      slicingArguments: ["first", "last"]
+      slicingArgumentDefaultValue: 10
+      sizedFields: ["edges", "nodes"]
+    )
+    @cost(weight: "10")
+  id: ID!
+  rowVersion: Int!
+  metadataAddedAt: DateTime!
+  metadataUpdatedAt: DateTime!
+  tagNamespace: [String!]!
+  tagName: String!
+}
+
+"A connection to a list of items."
+type TagConnection {
+  "A list of edges."
+  edges: [TagEdge!]
+  "A flattened list of the nodes"
+  nodes: [Tag!]
+  "Information to aid in pagination."
+  pageInfo: PageInfo!
+  "Identifies the total count of items in the connection."
+  totalCount: Int! @cost(weight: "10")
+}
+
+type TagEdge {
+  "The item at the end of the edge."
+  node: Tag!
+  "A cursor for use in pagination."
+  cursor: String!
+}
+
+type UpdateAuthorPayload {
+  author: Author
+  errors: [UpdateAuthorError!]
+}
+
+type UpdateTagPayload {
+  tag: Tag
+  errors: [UpdateTagError!]
+}
+
+type UpdateWorkPayload {
+  work: Work
+  errors: [UpdateWorkError!]
+}
+
+type UploadFileRecordContentPayload {
+  fileRecord: FileRecord
+  errors: [UploadFileRecordContentError!]
+}
+
+type User implements Node {
+  id: ID!
+  rowVersion: Int!
+  metadataAddedAt: DateTime!
+  metadataUpdatedAt: DateTime!
+  email: String!
+  emailVerified: Boolean!
+  admin: Boolean!
+}
+
+type Work implements Node {
+  authors: [Author!]! @authorize(policy: "PermissionBits_5") @cost(weight: "10")
+  tags(limit: Int): [Tag!]!
+    @authorize(policy: "PermissionBits_17")
+    @cost(weight: "10")
+  id: ID!
+  rowVersion: Int!
+  metadataAddedAt: DateTime!
+  metadataUpdatedAt: DateTime!
+  title: String!
+  description: String
+  workPublishedAt: DateTime
+  workUpdatedAt: DateTime
+}
+
+"A connection to a list of items."
+type WorkConnection {
+  "A list of edges."
+  edges: [WorkEdge!]
+  "A flattened list of the nodes"
+  nodes: [Work!]
+  "Information to aid in pagination."
+  pageInfo: PageInfo!
+  "Identifies the total count of items in the connection."
+  totalCount: Int! @cost(weight: "10")
+}
+
+type WorkEdge {
+  "The item at the end of the edge."
+  node: Work!
+  "A cursor for use in pagination."
+  cursor: String!
+}
+
+interface Error {
+  message: String!
+}
+
+"The node interface is implemented by entities that have a global unique identifier."
+interface Node {
+  id: ID!
+}
+
+union AddFileRecordError = DomainError
+
+union AddFileRecordWithFileError = DomainError
+
+union AddTagError = DomainError
+
+union AddWorkError = DomainError
+
+union UpdateAuthorError = DomainError
+
+union UpdateTagError = DomainError
+
+union UpdateWorkError = DomainError
+
+union UploadFileRecordContentError = DomainError
+
+input AddAuthorInput {
+  firstName: String
+  lastName: String
+  displayName: String!
+  penNames: [String!]!
+}
+
+input AddFileRecordInput {
+  fileKind: FileKind!
+  contentType: String!
+  originalFileName: String
+  sizeBytes: Long!
+  sha256: String!
+}
+
+input AddTagInput {
+  tagNamespace: [String!]!
+  tagName: String!
+}
+
+input AddWorkInput {
+  title: String!
+  description: String
+  workPublishedAt: DateTime
+  workUpdatedAt: DateTime
+  tagIds: [UUID!]!
+  authorIds: [UUID!]!
+}
+
+input AndFilterOfAuthorAndAuthorFilterInput {
+  filters: [AuthorFilterInput!]!
+}
+
+input AndFilterOfWorkAndWorkFilterInput {
+  filters: [WorkFilterInput!]!
+}
+
+input AndFilterOfWorkTagAndTagFilterInput {
+  filters: [TagFilterInput!]!
+}
+
+input AuthorFilterInput {
+  and: AndFilterOfAuthorAndAuthorFilterInput
+  or: OrFilterOfAuthorAndAuthorFilterInput
+  just: AuthorFilterPartInput
+}
+
+input AuthorFilterPartInput {
+  firstName: BasicStringFilterInput
+  lastName: BasicStringFilterInput
+  displayName: BasicStringFilterInput
+  id: GuidFilterInput
+  rowVersion: RowVersionFilterInput
+  metadataAddedAt: TimeFilterInput
+  metadataUpdatedAt: TimeFilterInput
+}
+
+input AuthorSortInput {
+  id: SortEnumType @cost(weight: "10")
+  rowVersion: SortEnumType @cost(weight: "10")
+  metadataAddedAt: SortEnumType @cost(weight: "10")
+  metadataUpdatedAt: SortEnumType @cost(weight: "10")
+  firstName: SortEnumType @cost(weight: "10")
+  lastName: SortEnumType @cost(weight: "10")
+  displayName: SortEnumType @cost(weight: "10")
+}
+
+input BasicStringFilterInput @oneOf {
+  contains: ContainsFilterInput
+  eq: EqFilterOfStringInput
+  neq: NeqFilterOfStringInput
+}
+
+input BooleanOperationFilterInput {
+  eq: Boolean @cost(weight: "10")
+  neq: Boolean @cost(weight: "10")
+}
+
+input ContainsFilterInput {
+  needle: String!
+}
+
+input EqFilterOfGuidInput {
+  other: UUID!
+}
+
+input EqFilterOfInt32Input {
+  other: Int!
+}
+
+input EqFilterOfNullableOfInstantInput {
+  other: DateTime
+}
+
+input EqFilterOfStringInput {
+  other: String!
+}
+
+input FileKindOperationFilterInput {
+  eq: FileKind @cost(weight: "10")
+  neq: FileKind @cost(weight: "10")
+  in: [FileKind!] @cost(weight: "10")
+  nin: [FileKind!] @cost(weight: "10")
+}
+
+input FileRecordFilterInput {
+  and: [FileRecordFilterInput!]
+  or: [FileRecordFilterInput!]
+  id: UuidOperationFilterInput
+  rowVersion: IntOperationFilterInput
+  metadataAddedAt: InstantFilterInput
+  metadataUpdatedAt: InstantFilterInput
+  fileKind: FileKindOperationFilterInput
+  fileProviderBackendConfigId: UuidOperationFilterInput
+  uploaded: BooleanOperationFilterInput
+  originalFileName: StringOperationFilterInput
+  contentType: StringOperationFilterInput
+  sizeBytes: LongOperationFilterInput
+}
+
+input FileRecordSortInput {
+  id: SortEnumType @cost(weight: "10")
+  rowVersion: SortEnumType @cost(weight: "10")
+  metadataAddedAt: SortEnumType @cost(weight: "10")
+  metadataUpdatedAt: SortEnumType @cost(weight: "10")
+  fileKind: SortEnumType @cost(weight: "10")
+  fileProviderBackendConfigId: SortEnumType @cost(weight: "10")
+  uploaded: SortEnumType @cost(weight: "10")
+  originalFileName: SortEnumType @cost(weight: "10")
+  contentType: SortEnumType @cost(weight: "10")
+  sizeBytes: SortEnumType @cost(weight: "10")
+}
+
+input GteFilterOfNullableOfInstantInput {
+  other: DateTime
+}
+
+input GtFilterOfNullableOfInstantInput {
+  other: DateTime
+}
+
+input GuidFilterInput @oneOf {
+  eq: EqFilterOfGuidInput
+  neq: NeqFilterOfGuidInput
+}
+
+input HasFilterOfWorkAndAuthorAndAuthorFilterInput {
+  elementFilter: AuthorFilterInput!
+}
+
+input HasNotFilterOfWorkAndAuthorAndAuthorFilterInput {
+  elementFilter: AuthorFilterInput!
+}
+
+input InstantFilterInput {
+  and: [InstantFilterInput!]
+  or: [InstantFilterInput!]
+}
+
+input IntOperationFilterInput {
+  eq: Int @cost(weight: "10")
+  neq: Int @cost(weight: "10")
+  in: [Int] @cost(weight: "10")
+  nin: [Int] @cost(weight: "10")
+  gt: Int @cost(weight: "10")
+  ngt: Int @cost(weight: "10")
+  gte: Int @cost(weight: "10")
+  ngte: Int @cost(weight: "10")
+  lt: Int @cost(weight: "10")
+  nlt: Int @cost(weight: "10")
+  lte: Int @cost(weight: "10")
+  nlte: Int @cost(weight: "10")
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+  clientName: String! = "unknown"
+}
+
+input LoginInstanceServiceInput {
+  authProof: String!
+  salt: String!
+  currentSecond: Long!
+}
+
+input LongOperationFilterInput {
+  eq: Long @cost(weight: "10")
+  neq: Long @cost(weight: "10")
+  in: [Long] @cost(weight: "10")
+  nin: [Long] @cost(weight: "10")
+  gt: Long @cost(weight: "10")
+  ngt: Long @cost(weight: "10")
+  gte: Long @cost(weight: "10")
+  ngte: Long @cost(weight: "10")
+  lt: Long @cost(weight: "10")
+  nlt: Long @cost(weight: "10")
+  lte: Long @cost(weight: "10")
+  nlte: Long @cost(weight: "10")
+}
+
+input LteFilterOfNullableOfInstantInput {
+  other: DateTime
+}
+
+input LtFilterOfNullableOfInstantInput {
+  other: DateTime
+}
+
+input NeqFilterOfGuidInput {
+  other: UUID!
+}
+
+input NeqFilterOfInt32Input {
+  other: Int!
+}
+
+input NeqFilterOfNullableOfInstantInput {
+  other: DateTime
+}
+
+input NeqFilterOfStringInput {
+  other: String!
+}
+
+input OrFilterOfAuthorAndAuthorFilterInput {
+  filters: [AuthorFilterInput!]!
+}
+
+input OrFilterOfWorkAndWorkFilterInput {
+  filters: [WorkFilterInput!]!
+}
+
+input OrFilterOfWorkTagAndTagFilterInput {
+  filters: [TagFilterInput!]!
+}
+
+input RegisterInput {
+  email: String!
+  password: String!
+  adminRegistration: Boolean!
+  clientName: String! = "unknown"
+}
+
+input RowVersionFilterInput @oneOf {
+  eq: EqFilterOfInt32Input
+  neq: NeqFilterOfInt32Input
+}
+
+input StringOperationFilterInput {
+  and: [StringOperationFilterInput!]
+  or: [StringOperationFilterInput!]
+  eq: String @cost(weight: "10")
+  neq: String @cost(weight: "10")
+  contains: String @cost(weight: "20")
+  ncontains: String @cost(weight: "20")
+  in: [String] @cost(weight: "10")
+  nin: [String] @cost(weight: "10")
+  startsWith: String @cost(weight: "20")
+  nstartsWith: String @cost(weight: "20")
+  endsWith: String @cost(weight: "20")
+  nendsWith: String @cost(weight: "20")
+}
+
+input TagFilterInput {
+  and: AndFilterOfWorkTagAndTagFilterInput
+  or: OrFilterOfWorkTagAndTagFilterInput
+  just: TagFilterPartInput
+}
+
+input TagFilterPartInput {
+  tagName: BasicStringFilterInput
+  id: GuidFilterInput
+  rowVersion: RowVersionFilterInput
+  metadataAddedAt: TimeFilterInput
+  metadataUpdatedAt: TimeFilterInput
+}
+
+input TagSortInput {
+  id: SortEnumType @cost(weight: "10")
+  rowVersion: SortEnumType @cost(weight: "10")
+  metadataAddedAt: SortEnumType @cost(weight: "10")
+  metadataUpdatedAt: SortEnumType @cost(weight: "10")
+  tagName: SortEnumType @cost(weight: "10")
+}
+
+input TimeFilterInput @oneOf {
+  gt: GtFilterOfNullableOfInstantInput
+  gte: GteFilterOfNullableOfInstantInput
+  lt: LtFilterOfNullableOfInstantInput
+  lte: LteFilterOfNullableOfInstantInput
+  eq: EqFilterOfNullableOfInstantInput
+  neq: NeqFilterOfNullableOfInstantInput
+}
+
+input UpdateAuthorInput {
+  id: UUID!
+  rowVersion: Int!
+  firstName: String
+  lastName: String
+  displayName: String!
+  penNames: [String!]
+}
+
+input UpdateTagInput {
+  id: UUID!
+  rowVersion: Int!
+  tagNamespace: [String!]!
+  tagName: String!
+}
+
+input UpdateWorkInput {
+  id: UUID!
+  rowVersion: Int!
+  title: String!
+  description: String
+  workPublishedAt: DateTime
+  workUpdatedAt: DateTime
+  tagIds: [UUID!]
+  authorIds: [UUID!]
+}
+
+input UploadFileRecordContentInput {
+  id: UUID!
+}
+
+input UuidOperationFilterInput {
+  eq: UUID @cost(weight: "10")
+  neq: UUID @cost(weight: "10")
+  in: [UUID] @cost(weight: "10")
+  nin: [UUID] @cost(weight: "10")
+  gt: UUID @cost(weight: "10")
+  ngt: UUID @cost(weight: "10")
+  gte: UUID @cost(weight: "10")
+  ngte: UUID @cost(weight: "10")
+  lt: UUID @cost(weight: "10")
+  nlt: UUID @cost(weight: "10")
+  lte: UUID @cost(weight: "10")
+  nlte: UUID @cost(weight: "10")
+}
+
+input WorkFilterInput {
+  and: AndFilterOfWorkAndWorkFilterInput
+  or: OrFilterOfWorkAndWorkFilterInput
+  just: WorkFilterPartInput
+}
+
+input WorkFilterPartInput {
+  workPublishedAt: TimeFilterInput
+  workUpdatedAt: TimeFilterInput
+  title: BasicStringFilterInput
+  description: BasicStringFilterInput
+  authors: WorkToAuthorConnectionFilterInput
+  id: GuidFilterInput
+  rowVersion: RowVersionFilterInput
+  metadataAddedAt: TimeFilterInput
+  metadataUpdatedAt: TimeFilterInput
+}
+
+input WorkSortInput {
+  id: SortEnumType @cost(weight: "10")
+  rowVersion: SortEnumType @cost(weight: "10")
+  metadataAddedAt: SortEnumType @cost(weight: "10")
+  metadataUpdatedAt: SortEnumType @cost(weight: "10")
+  title: SortEnumType @cost(weight: "10")
+  description: SortEnumType @cost(weight: "10")
+  workPublishedAt: SortEnumType @cost(weight: "10")
+  workUpdatedAt: SortEnumType @cost(weight: "10")
+}
+
+input WorkToAuthorConnectionFilterInput {
+  has: HasFilterOfWorkAndAuthorAndAuthorFilterInput
+  hasNot: HasNotFilterOfWorkAndAuthorAndAuthorFilterInput
+}
+
+"Defines when a policy shall be executed."
+enum ApplyPolicy {
+  "Before the resolver was executed."
+  BEFORE_RESOLVER
+  "After the resolver was executed."
+  AFTER_RESOLVER
+  "The policy is applied in the validation step before the execution."
+  VALIDATION
+}
+
+enum FileKind {
+  USER_FILE
+  OPTIMIZED_FILE
+  EXTRACTED_FILE
+  GENERATED_FILE
+  INGEST_FILE
+  FETCHED_FILE
+}
+
+enum SortEnumType {
+  ASC
+  DESC
+}
+
+"The `DateTime` scalar type represents a date and time with time zone offset information."
+scalar DateTime
+  @specifiedBy(url: "https://scalars.graphql.org/chillicream/date-time.html")
+
+"The `Duration` scalar type represents a duration of time."
+scalar Duration
+  @specifiedBy(url: "https://scalars.graphql.org/chillicream/duration.html")
+
+"The `LocalDate` scalar type represents a date without time or time zone information."
+scalar LocalDate
+  @specifiedBy(url: "https://scalars.graphql.org/chillicream/local-date.html")
+
+"The `LocalDateTime` scalar type represents a date and time without time zone information."
+scalar LocalDateTime
+  @specifiedBy(
+    url: "https://scalars.graphql.org/chillicream/local-date-time.html"
+  )
+
+"The `LocalTime` scalar type represents a time of day without date or time zone information."
+scalar LocalTime
+  @specifiedBy(url: "https://scalars.graphql.org/chillicream/local-time.html")
+
+"The `Long` scalar type represents a signed 64-bit integer."
+scalar Long
+  @specifiedBy(url: "https://scalars.graphql.org/chillicream/long.html")
+
+"The `Upload` scalar type represents a file upload."
+scalar Upload
+
+"The `UUID` scalar type represents a Universally Unique Identifier (UUID) as defined by RFC 9562."
+scalar UUID
+  @specifiedBy(url: "https://scalars.graphql.org/chillicream/uuid.html")
+
+directive @allowAnonymous repeatable on FIELD_DEFINITION
+
+"The authorize directive."
+directive @authorize(
+  "The name of the authorization policy that determines access to the annotated resource."
+  policy: String
+  "Roles that are allowed to access the annotated resource."
+  roles: [String!]
+  "Defines when the authorize directive shall be applied. By default the authorize directive is applied before the resolver is executed."
+  apply: ApplyPolicy! = BEFORE_RESOLVER
+) repeatable on OBJECT | FIELD_DEFINITION
+
+"The purpose of the `cost` directive is to define a `weight` for GraphQL types, fields, and arguments. Static analysis can use these weights when calculating the overall cost of a query or response."
+directive @cost(
+  "The `weight` argument defines what value to add to the overall cost for every appearance, or possible appearance, of a type, field, argument, etc."
+  weight: String!
+) on
+  | SCALAR
+  | OBJECT
+  | FIELD_DEFINITION
+  | ARGUMENT_DEFINITION
+  | ENUM
+  | INPUT_FIELD_DEFINITION
+
+"The purpose of the `@listSize` directive is to either inform the static analysis about the size of returned lists (if that information is statically available), or to point the analysis to where to find that information."
+directive @listSize(
+  "The `assumedSize` argument can be used to statically define the maximum length of a list returned by a field."
+  assumedSize: Int
+  "The `slicingArguments` argument can be used to define which of the field's arguments with numeric type are slicing arguments, so that their value determines the size of the list returned by that field. It may specify a list of multiple slicing arguments."
+  slicingArguments: [String!]
+  "The `slicingArgumentDefaultValue` argument can be used to define a default value for a slicing argument, which is used if the argument is not present in a query."
+  slicingArgumentDefaultValue: Int
+  "The `sizedFields` argument can be used to define that the value of the `assumedSize` argument or of a slicing argument does not affect the size of a list returned by a field itself, but that of a list returned by one of its sub-fields."
+  sizedFields: [String!]
+  "The `requireOneSlicingArgument` argument can be used to inform the static analysis that it should expect that exactly one of the defined slicing arguments is present in a query. If that is not the case (i.e., if none or multiple slicing arguments are present), the static analysis may throw an error."
+  requireOneSlicingArgument: Boolean = true
+) on FIELD_DEFINITION

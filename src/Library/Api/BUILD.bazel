@@ -6,14 +6,11 @@
 load("@rules_dotnet//dotnet:defs.bzl", "csharp_binary")
 
 csharp_binary(
-    name = "project_reading_api_server",
+    name = "server",
     srcs = glob(["**/*.cs"], exclude = ["obj/**", "bin/**"]),
     appsetting_files = [
         "appsettings.json",
     ] + glob(["appsettings.*.json"]),
-    content_files = [
-        "Schema-settings.json",
-    ],
     project_sdk = "web",
     target_frameworks = ["net11.0"],
     nullable = "enable",
@@ -40,3 +37,18 @@ csharp_binary(
     ],
 )
 # Mostly Ai Generated - End
+
+load("@bazel_skylib//rules:run_binary.bzl", "run_binary")
+
+run_binary(
+  name = "graphql_schema_target",
+outs = [
+  "schema.graphqls",
+  "schema-settings.json"
+],
+  tool = ":server",
+  args = ["schema", "export", "--output", "$(location :schema.graphqls)"],
+  env = {
+    "GRAPHQL_EXPORT": "1"
+  }
+)

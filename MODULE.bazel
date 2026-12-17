@@ -10,6 +10,8 @@ module(
 
 bazel_dep(name = "rules_nixpkgs_core", version = "0.14.2")
 
+bazel_dep(name = "bazel_skylib", version = "1.9.2")
+
 # Imports flake outputs from nix/flake.nix: what the build needs from nix
 # lives in that flake, so packaging the app inside nix builds the outputs
 # it already declares.
@@ -25,7 +27,6 @@ use_repo(rules_nixpkgs, "dotnet_sdk_store", "hello")
 bazel_dep(name = "platforms", version = "1.0.0")
 bazel_dep(name = "rules_dotnet", version = "0.23.0")
 
-# Mostly Ai Generated - Start
 # The BCR-provided module (upstream release tarball as published by the
 # registry; no hand-maintained url/integrity here) patched with four
 # upstream-able fixes: plain file copies become native symlink actions (the
@@ -38,7 +39,6 @@ bazel_dep(name = "rules_dotnet", version = "0.23.0")
 # parameter expansion instead of coreutils basename; and dotnet_repositories
 # accepts an already-extracted local SDK (local_sdk_file) instead of
 # downloading one. Drop each with its upstream fix.
-# Mostly Ai Generated - End
 single_version_override(
     module_name = "rules_dotnet",
     patch_strip = 1,
