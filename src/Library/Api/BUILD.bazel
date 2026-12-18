@@ -2,18 +2,26 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later OR Apache-2.0
 
+load("@bazel_skylib//rules:run_binary.bzl", "run_binary")
+
 # Mostly Ai Generated - Start
 load("@rules_dotnet//dotnet:defs.bzl", "csharp_binary")
 
 csharp_binary(
     name = "server",
-    srcs = glob(["**/*.cs"], exclude = ["obj/**", "bin/**"]),
+    srcs = glob(
+        ["**/*.cs"],
+        exclude = [
+            "obj/**",
+            "bin/**",
+        ],
+    ),
     appsetting_files = [
         "appsettings.json",
     ] + glob(["appsettings.*.json"]),
+    nullable = "enable",
     project_sdk = "web",
     target_frameworks = ["net11.0"],
-    nullable = "enable",
     deps = [
         "@paket.main//efcore.checkconstraints",
         "@paket.main//efcore.namingconventions",
@@ -38,17 +46,20 @@ csharp_binary(
 )
 # Mostly Ai Generated - End
 
-load("@bazel_skylib//rules:run_binary.bzl", "run_binary")
-
 run_binary(
-  name = "graphql_schema_target",
-outs = [
-  "schema.graphqls",
-  "schema-settings.json"
-],
-  tool = ":server",
-  args = ["schema", "export", "--output", "$(location :schema.graphqls)"],
-  env = {
-    "GRAPHQL_EXPORT": "1"
-  }
+    name = "graphql_schema_target",
+    outs = [
+        "schema.graphqls",
+        "schema-settings.json",
+    ],
+    args = [
+        "schema",
+        "export",
+        "--output",
+        "$(location :schema.graphqls)",
+    ],
+    env = {
+        "GRAPHQL_EXPORT": "1",
+    },
+    tool = ":server",
 )

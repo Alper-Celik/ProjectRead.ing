@@ -9,7 +9,6 @@ module(
 )
 
 bazel_dep(name = "rules_nixpkgs_core", version = "0.14.2")
-
 bazel_dep(name = "bazel_skylib", version = "1.9.2")
 
 # Imports flake outputs from nix/flake.nix: what the build needs from nix
