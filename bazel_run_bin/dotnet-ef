@@ -1,2 +1,2 @@
 #!/usr/bin/env bash
-bazel run "@paket.tools//dotnet-ef/tools:dotnet-ef" -- "$@"
+bazel run "@paket.tools//dotnet-ef/tools:dotnet-ef" --ui_event_filters=-info --noshow_progress --show_result=0 -- "$@"

@@ -10,18 +10,19 @@ module(
 
 bazel_dep(name = "rules_nixpkgs_core", version = "0.14.2")
 bazel_dep(name = "bazel_skylib", version = "1.9.2")
+bazel_dep(name = "rules_shell", version = "0.6.1")
 
 # Imports flake outputs from nix/flake.nix: what the build needs from nix
 # lives in that flake, so packaging the app inside nix builds the outputs
 # it already declares.
 rules_nixpkgs = use_extension("@rules_nixpkgs_core//extensions:rules_nixpkgs.bzl", "rules_nixpkgs")
 rules_nixpkgs.flake_package(
-    name = "hello",
+    name = "ci_services",
     nix_flake_file = "//nix:flake.nix",
     nix_flake_lock_file = "//nix:flake.lock",
-    package = "hello",
+    package = "ci-services",
 )
-use_repo(rules_nixpkgs, "dotnet_sdk_store", "hello")
+use_repo(rules_nixpkgs, "ci_services", "dotnet_sdk_store")
 
 bazel_dep(name = "platforms", version = "1.0.0")
 bazel_dep(name = "rules_dotnet", version = "0.23.0")

@@ -63,6 +63,10 @@
 
             DOTNET_ROOT = "${dotnet-sdk}/share/dotnet";
             DOTNET_PATH = "${dotnet-sdk}/bin/dotnet";
+
+            shellHook = ''
+              export PATH="$PWD/bazel_run_bin:$PATH"
+            '';
           };
           devShells.ci = config.devShells.default;
 

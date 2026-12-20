@@ -1,2 +1,2 @@
 #!/usr/bin/env bash
-bazel run "@paket.tools//paket/tools:paket" -- "$@"
+bazel run "@paket.tools//paket/tools:paket" --ui_event_filters=-info --noshow_progress --show_result=0 -- "$@"

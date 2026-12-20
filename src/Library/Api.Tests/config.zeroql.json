@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/byme8/ZeroQL/main/schema.verified.json",
-  "graphql": "../Api/Schema.graphql",
+  "graphql": "../Api/schema.graphqls",
   "namespace": "ZeroQL.Client",
   "clientName": "ApiClient"
 }

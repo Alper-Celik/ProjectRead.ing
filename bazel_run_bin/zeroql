@@ -1,2 +1,2 @@
 #!/usr/bin/env bash
-bazel run "@paket.tools//zeroql.cli/tools:zeroql" -- "$@"
+bazel run "@paket.tools//zeroql.cli/tools:zeroql" --ui_event_filters=-info --noshow_progress --show_result=0 -- "$@"

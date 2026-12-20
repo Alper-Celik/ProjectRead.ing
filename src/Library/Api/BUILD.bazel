@@ -4,6 +4,11 @@
 
 load("@bazel_skylib//rules:run_binary.bzl", "run_binary")
 
+exports_files([
+    "appsettings.json",
+    "appsettings.Development.json",
+])
+
 # Mostly Ai Generated - Start
 load("@rules_dotnet//dotnet:defs.bzl", "csharp_binary")
 
@@ -22,6 +27,7 @@ csharp_binary(
     nullable = "enable",
     project_sdk = "web",
     target_frameworks = ["net11.0"],
+    visibility = ["//visibility:public"],
     deps = [
         "@paket.main//efcore.checkconstraints",
         "@paket.main//efcore.namingconventions",
@@ -62,4 +68,5 @@ run_binary(
         "GRAPHQL_EXPORT": "1",
     },
     tool = ":server",
+    visibility = ["//visibility:public"],
 )

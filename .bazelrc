@@ -6,3 +6,7 @@
 # compiler sees only the direct ones and the global usings fail to resolve.
 # Flip back per target once the deps lists carry every package they use.
 common --@rules_dotnet//dotnet/settings:strict_deps=False
+
+# Nix store paths are input-addressed and pinned by nix/flake.lock; expose
+# them to sandboxed actions (Nix toolchain, process-compose services).
+build --sandbox_add_mount_pair=/nix/store
