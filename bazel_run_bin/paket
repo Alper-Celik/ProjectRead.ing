@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+bazel run "@paket.tools//paket/tools:paket" -- "$@"

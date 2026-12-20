@@ -31,3 +31,12 @@ nuget System.Reactive ~> 7
 nuget TUnit ~> 1
 nuget TUnit.AspNetCore ~> 1
 nuget ZeroQL ~> 8
+
+group tools
+  source https://www.nuget.org/api/v2
+  nuget paket ~> 12 
+  nuget zeroql.cli ~> 8 prerelease
+  nuget csharpier ~> 1
+  nuget dotnet-ef ~> 11
+  nuget dotnet-reportgenerator-globaltool ~> 5
+  

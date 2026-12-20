@@ -80,7 +80,7 @@ paket.parse(
     dependencies = "//:paket.dependencies",
     lock = "//:paket.lock",
 )
-use_repo(paket, "paket.main")
+use_repo(paket, "paket.main", "paket.tools")
 
 # The nix-built SDK compiles everything, rules_dotnet's own tools included:
 # root-module registrations win over the SDK its own module downloads.

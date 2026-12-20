@@ -684,3 +684,12 @@ NUGET
     Yarp.ReverseProxy (2.3) - restriction: >= net8.0
       System.IO.Hashing (>= 8.0) - restriction: >= net6.0
     ZeroQL (8.0)
+
+GROUP tools
+NUGET
+  remote: https://www.nuget.org/api/v2
+    CSharpier (1.4.3)
+    dotnet-ef (11.0.1)
+    dotnet-reportgenerator-globaltool (5.6.3)
+    Paket (12.0.2)
+    ZeroQL.Cli (8.1.0-preview.1)
