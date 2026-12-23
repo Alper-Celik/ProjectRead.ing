@@ -1,0 +1,695 @@
+NUGET
+  remote: https://www.nuget.org/api/v2
+    Azure.Core (1.65) - restriction: >= netstandard2.0
+      Microsoft.Bcl.AsyncInterfaces (>= 10.0.10) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Configuration.Abstractions (>= 10.0.10) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Hosting.Abstractions (>= 10.0.10) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Identity.Client (>= 4.92) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Identity.Client.Extensions.Msal (>= 4.92) - restriction: || (>= net462) (>= netstandard2.0)
+      System.ClientModel (>= 1.17) - restriction: || (>= net462) (>= netstandard2.0)
+      System.Diagnostics.DiagnosticSource (>= 10.0.10) - restriction: || (&& (< net10.0) (>= net8.0)) (>= net462) (&& (< net8.0) (>= netstandard2.0))
+      System.Memory (>= 4.6.3) - restriction: || (>= net462) (&& (< net8.0) (>= netstandard2.0))
+      System.Memory.Data (>= 10.0.10) - restriction: || (>= net462) (>= netstandard2.0)
+      System.Numerics.Vectors (>= 4.6.1) - restriction: || (>= net462) (&& (< net8.0) (>= netstandard2.0))
+      System.Text.Encodings.Web (>= 10.0.10) - restriction: || (&& (< net10.0) (>= net8.0)) (>= net462) (&& (< net8.0) (>= netstandard2.0))
+      System.Text.Json (>= 10.0.10) - restriction: || (&& (< net10.0) (>= net8.0)) (>= net462) (&& (< net8.0) (>= netstandard2.0))
+      System.Threading.Tasks.Extensions (>= 4.6.3) - restriction: || (>= net462) (&& (< net8.0) (>= netstandard2.0))
+    Azure.Monitor.OpenTelemetry.Exporter (1.10) - restriction: >= netstandard2.0
+      Azure.Core (>= 1.63) - restriction: >= netstandard2.0
+      OpenTelemetry.Extensions.Hosting (>= 1.18) - restriction: >= netstandard2.0
+      OpenTelemetry.PersistentStorage.FileSystem (>= 1.1.1) - restriction: >= netstandard2.0
+    ChilliCream.Nitro.App (33.0.1) - restriction: >= net8.0
+      Yarp.ReverseProxy (>= 2.3) - restriction: >= net8.0
+    EFCore.CheckConstraints (11.0)
+      Microsoft.EntityFrameworkCore (>= 11.0 < 12.0) - restriction: >= net11.0
+      Microsoft.EntityFrameworkCore.Relational (>= 11.0 < 12.0) - restriction: >= net11.0
+    EFCore.NamingConventions (11.0)
+      Microsoft.EntityFrameworkCore (>= 11.0 < 12.0) - restriction: >= net11.0
+      Microsoft.EntityFrameworkCore.Relational (>= 11.0 < 12.0) - restriction: >= net11.0
+    FluentValidation (12.2)
+    FluentValidation.DependencyInjectionExtensions (12.2)
+      FluentValidation (>= 12.2) - restriction: >= net8.0
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 2.1) - restriction: >= net8.0
+    Geralt (4.5)
+      libsodium (>= 1.0.22 < 1.0.23) - restriction: >= net10.0
+    GreenDonut (16.8.2)
+      GreenDonut.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 8.0.2) - restriction: && (>= net8.0) (< net9.0)
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 9.0.4) - restriction: && (< net10.0) (>= net9.0)
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+      Microsoft.Extensions.ObjectPool (>= 8.0) - restriction: && (>= net8.0) (< net9.0)
+      Microsoft.Extensions.ObjectPool (>= 9.0.2) - restriction: && (< net10.0) (>= net9.0)
+      Microsoft.Extensions.ObjectPool (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+      Microsoft.Extensions.ObjectPool (>= 11.0) - restriction: >= net11.0
+    GreenDonut.Abstractions (16.8.2)
+    GreenDonut.Data (16.8.2) - restriction: >= net8.0
+      GreenDonut (>= 16.8.2) - restriction: >= net8.0
+      GreenDonut.Data.Abstractions (>= 16.8.2) - restriction: >= net8.0
+    GreenDonut.Data.Abstractions (16.8.2) - restriction: >= net8.0
+      GreenDonut.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      GreenDonut.Data.Primitives (>= 16.8.2) - restriction: >= net8.0
+    GreenDonut.Data.EntityFramework (16.8.2)
+      GreenDonut.Data (>= 16.8.2) - restriction: >= net8.0
+      Microsoft.EntityFrameworkCore (>= 8.0.15) - restriction: && (>= net8.0) (< net9.0)
+      Microsoft.EntityFrameworkCore (>= 9.0.4) - restriction: && (< net10.0) (>= net9.0)
+      Microsoft.EntityFrameworkCore (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+      Microsoft.EntityFrameworkCore (>= 11.0) - restriction: >= net11.0
+    GreenDonut.Data.Primitives (16.8.2) - restriction: >= net8.0
+    HotChocolate (16.8.2) - restriction: >= net8.0
+      HotChocolate.Authorization (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.CostAnalysis (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Execution.Projections (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Types (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Types.CursorPagination (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Types.CursorPagination.Extensions (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Types.Mutations (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Types.Queries (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Validation (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.Abstractions (16.8.2) - restriction: >= net8.0
+      HotChocolate.Execution.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Language (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Primitives (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.AspNetCore (16.8.2)
+      ChilliCream.Nitro.App (>= 33.0.1) - restriction: >= net8.0
+      HotChocolate (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.AspNetCore.Pipeline (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Subscriptions.InMemory (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Transport.Formatters (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Transport.Sockets (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Types.Scalars.Upload (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Utilities.DependencyInjection (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.AspNetCore.Authorization (16.8.2)
+      HotChocolate (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.AspNetCore.CommandLine (16.8.2)
+      HotChocolate (>= 16.8.2) - restriction: >= net8.0
+      System.CommandLine (>= 2.0.5) - restriction: >= net8.0
+    HotChocolate.AspNetCore.Pipeline (16.8.2) - restriction: >= net8.0
+      ChilliCream.Nitro.App (>= 33.0.1) - restriction: >= net8.0
+      HotChocolate.Caching.Memory (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.PersistedOperations.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Transport.Formatters (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Transport.Sockets (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.Authorization (16.8.2) - restriction: >= net8.0
+      HotChocolate.Types (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.Caching.Memory (16.8.2) - restriction: >= net8.0
+    HotChocolate.CostAnalysis (16.8.2) - restriction: >= net8.0
+      HotChocolate.CostAnalysis.Core (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Types (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.CostAnalysis.Core (16.8.2) - restriction: >= net8.0
+      HotChocolate.Language (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Primitives (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Types.Abstractions (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.Data (16.8.2)
+      GreenDonut.Data (>= 16.8.2) - restriction: >= net8.0
+      GreenDonut.Data.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      GreenDonut.Data.Primitives (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Execution.Operation.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Execution.Projections (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Types (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Types.CursorPagination.Extensions (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.Execution.Abstractions (16.8.2) - restriction: >= net8.0
+      HotChocolate.Features (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Language.SyntaxTree (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Language.Web (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Primitives (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Text.Json (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Types.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Utilities.Buffers (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Utilities.Tasks (>= 16.8.2) - restriction: >= net8.0
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 8.0.2) - restriction: && (>= net8.0) (< net9.0)
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 9.0.4) - restriction: && (< net10.0) (>= net9.0)
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+      System.IO.Pipelines (>= 8.0) - restriction: && (>= net8.0) (< net9.0)
+    HotChocolate.Execution.Configuration.Abstractions (16.8.2) - restriction: >= net8.0
+      HotChocolate.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 8.0.2) - restriction: && (>= net8.0) (< net9.0)
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 9.0.4) - restriction: && (< net10.0) (>= net9.0)
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+    HotChocolate.Execution.Operation.Abstractions (16.8.2) - restriction: >= net8.0
+      HotChocolate.Features (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Types.Abstractions (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.Execution.Pipeline (16.8.2) - restriction: >= net8.0
+      HotChocolate.Execution.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Validation (>= 16.8.2) - restriction: >= net8.0
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 8.0.2) - restriction: && (>= net8.0) (< net9.0)
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 9.0.4) - restriction: && (< net10.0) (>= net9.0)
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+    HotChocolate.Execution.Projections (16.8.2) - restriction: >= net8.0
+      GreenDonut.Data (>= 16.8.2) - restriction: >= net8.0
+      GreenDonut.Data.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      GreenDonut.Data.Primitives (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Caching.Memory (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Execution.Configuration.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Types (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.Features (16.8.2) - restriction: >= net8.0
+    HotChocolate.Fusion.Language (16.8.2) - restriction: >= net8.0
+    HotChocolate.Fusion.Utilities (16.8.2) - restriction: >= net8.0
+      HotChocolate.Execution.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Fusion.Language (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Language (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Types.Abstractions (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.Language (16.8.2) - restriction: >= net8.0
+      HotChocolate.Language.SyntaxTree (>= 16.8.2) - restriction: >= netstandard2.0
+      HotChocolate.Language.Utf8 (>= 16.8.2) - restriction: >= netstandard2.0
+      HotChocolate.Language.Visitors (>= 16.8.2) - restriction: >= netstandard2.0
+      HotChocolate.Language.Web (>= 16.8.2) - restriction: >= netstandard2.0
+    HotChocolate.Language.SyntaxTree (16.8.2) - restriction: >= net8.0
+      HotChocolate.Utilities.Buffers (>= 16.8.2) - restriction: >= netstandard2.0
+      Microsoft.Extensions.ObjectPool (>= 8.0) - restriction: && (>= net8.0) (< net9.0)
+      Microsoft.Extensions.ObjectPool (>= 9.0.2) - restriction: && (< net10.0) (>= net9.0)
+      Microsoft.Extensions.ObjectPool (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+      Microsoft.Extensions.ObjectPool (>= 11.0) - restriction: >= net11.0
+    HotChocolate.Language.Utf8 (16.8.2) - restriction: >= net8.0
+      HotChocolate.Language.SyntaxTree (>= 16.8.2) - restriction: >= netstandard2.0
+      HotChocolate.Language.Utf8.SyntaxTree (>= 16.8.2) - restriction: >= netstandard2.0
+      HotChocolate.Utilities.Buffers (>= 16.8.2) - restriction: >= netstandard2.0
+    HotChocolate.Language.Utf8.SyntaxTree (16.8.2) - restriction: >= net8.0
+      HotChocolate.Language.SyntaxTree (>= 16.8.2) - restriction: >= netstandard2.0
+      HotChocolate.Utilities.Buffers (>= 16.8.2) - restriction: >= netstandard2.0
+    HotChocolate.Language.Visitors (16.8.2) - restriction: >= net8.0
+      HotChocolate.Language.SyntaxTree (>= 16.8.2) - restriction: >= netstandard2.0
+    HotChocolate.Language.Web (16.8.2) - restriction: >= net8.0
+      HotChocolate.Language.Utf8 (>= 16.8.2) - restriction: >= netstandard2.0
+      HotChocolate.Language.Visitors (>= 16.8.2) - restriction: >= netstandard2.0
+    HotChocolate.PersistedOperations.Abstractions (16.8.2) - restriction: >= net8.0
+      HotChocolate.Execution.Abstractions (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.PersistedOperations.Pipeline (16.8.2) - restriction: >= net8.0
+      HotChocolate.PersistedOperations.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 8.0.2) - restriction: && (>= net8.0) (< net9.0)
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 9.0.4) - restriction: && (< net10.0) (>= net9.0)
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+    HotChocolate.Primitives (16.8.2) - restriction: >= net8.0
+      HotChocolate.Language (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.Subscriptions (16.8.2) - restriction: >= net8.0
+      HotChocolate.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Execution.Configuration.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Utilities (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.Subscriptions.InMemory (16.8.2) - restriction: >= net8.0
+      HotChocolate.Execution.Configuration.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Subscriptions (>= 16.8.2) - restriction: >= net8.0
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 8.0.2) - restriction: && (>= net8.0) (< net9.0)
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 9.0.4) - restriction: && (< net10.0) (>= net9.0)
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+    HotChocolate.Text.Json (16.8.2) - restriction: >= net8.0
+    HotChocolate.Transport.Formatters (16.8.2) - restriction: >= net8.0
+      HotChocolate.Execution.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Utilities.Buffers (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Utilities.Tasks (>= 16.8.2) - restriction: >= net8.0
+      System.IO.Pipelines (>= 8.0) - restriction: && (>= net8.0) (< net9.0)
+    HotChocolate.Transport.Sockets (16.8.2) - restriction: >= net8.0
+      System.IO.Pipelines (>= 8.0) - restriction: && (>= net8.0) (< net9.0)
+    HotChocolate.Types (16.8.2) - restriction: >= net8.0
+      GreenDonut (>= 16.8.2) - restriction: >= net8.0
+      GreenDonut.Data.Primitives (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Caching.Memory (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Execution.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Execution.Configuration.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Execution.Operation.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Execution.Pipeline (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Features (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Fusion.Language (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Fusion.Utilities (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.PersistedOperations.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.PersistedOperations.Pipeline (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Text.Json (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Transport.Formatters (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Types.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Utilities (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Utilities.Base36 (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Utilities.DependencyInjection (>= 16.8.2) - restriction: >= net8.0
+      Microsoft.Extensions.DependencyInjection (>= 8.0.1) - restriction: && (>= net8.0) (< net9.0)
+      Microsoft.Extensions.DependencyInjection (>= 9.0.4) - restriction: && (< net10.0) (>= net9.0)
+      Microsoft.Extensions.DependencyInjection (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+      Microsoft.Extensions.DependencyInjection (>= 11.0) - restriction: >= net11.0
+      Microsoft.Extensions.ObjectPool (>= 8.0) - restriction: && (>= net8.0) (< net9.0)
+      Microsoft.Extensions.ObjectPool (>= 9.0.2) - restriction: && (< net10.0) (>= net9.0)
+      Microsoft.Extensions.ObjectPool (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+      Microsoft.Extensions.ObjectPool (>= 11.0) - restriction: >= net11.0
+      Microsoft.Extensions.Options (>= 8.0) - restriction: && (>= net8.0) (< net9.0)
+      Microsoft.Extensions.Options (>= 9.0.2) - restriction: && (< net10.0) (>= net9.0)
+      Microsoft.Extensions.Options (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+      System.IO.Pipelines (>= 8.0) - restriction: && (>= net8.0) (< net9.0)
+    HotChocolate.Types.Abstractions (16.8.2) - restriction: >= net8.0
+      HotChocolate.Features (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Primitives (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.Types.Analyzers (16.8.2)
+    HotChocolate.Types.CursorPagination (16.8.2) - restriction: >= net8.0
+      HotChocolate.Execution.Configuration.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Types (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.Types.CursorPagination.Extensions (16.8.2) - restriction: >= net8.0
+      GreenDonut.Data (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Types.CursorPagination (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.Types.Errors (16.8.2) - restriction: >= net8.0
+      HotChocolate.Types (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.Types.Mutations (16.8.2) - restriction: >= net8.0
+      HotChocolate.Types (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Types.Errors (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.Types.NodaTime (16.8.2)
+      HotChocolate.Types (>= 16.8.2) - restriction: >= net8.0
+      NodaTime (>= 3.2.2) - restriction: >= net8.0
+    HotChocolate.Types.Queries (16.8.2) - restriction: >= net8.0
+      HotChocolate.Types (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Types.Errors (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.Types.Scalars.Upload (16.8.2) - restriction: >= net8.0
+      HotChocolate.Types (>= 16.8.2) - restriction: >= net8.0
+    HotChocolate.Utilities (16.8.2) - restriction: >= net8.0
+      HotChocolate.Utilities.Buffers (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Utilities.Tasks (>= 16.8.2) - restriction: >= net8.0
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 8.0.2) - restriction: && (>= net8.0) (< net9.0)
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 9.0.4) - restriction: && (< net10.0) (>= net9.0)
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+    HotChocolate.Utilities.Base36 (16.8.2) - restriction: >= net8.0
+    HotChocolate.Utilities.Buffers (16.8.2) - restriction: >= net8.0
+    HotChocolate.Utilities.DependencyInjection (16.8.2) - restriction: >= net8.0
+      Microsoft.Extensions.DependencyInjection (>= 8.0.1) - restriction: && (>= net8.0) (< net9.0)
+      Microsoft.Extensions.DependencyInjection (>= 9.0.4) - restriction: && (< net10.0) (>= net9.0)
+      Microsoft.Extensions.DependencyInjection (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+      Microsoft.Extensions.DependencyInjection (>= 11.0) - restriction: >= net11.0
+    HotChocolate.Utilities.Tasks (16.8.2) - restriction: >= net8.0
+    HotChocolate.Validation (16.8.2) - restriction: >= net8.0
+      HotChocolate.Execution.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      HotChocolate.Types.Abstractions (>= 16.8.2) - restriction: >= net8.0
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 8.0.2) - restriction: && (>= net8.0) (< net9.0)
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 9.0.4) - restriction: && (< net10.0) (>= net9.0)
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+    Humanizer.Core (3.0.10) - restriction: >= net11.0
+    libsodium (1.0.22) - restriction: >= net10.0
+    LinqKit.Core (1.3.2) - restriction: >= net11.0
+    LinqKit.Microsoft.EntityFrameworkCore (11.0.2)
+      LinqKit.Core (>= 1.3.2) - restriction: >= net11.0
+      Microsoft.EntityFrameworkCore (>= 11.0) - restriction: >= net11.0
+    Microsoft.ApplicationInsights (3.2) - restriction: >= netstandard2.0
+      Azure.Monitor.OpenTelemetry.Exporter (>= 1.10) - restriction: || (>= net462) (>= netstandard2.0)
+    Microsoft.AspNetCore.Http.Abstractions (2.3.15) - restriction: && (< net10.0) (>= net8.0)
+      Microsoft.AspNetCore.Http.Features (>= 2.3.14) - restriction: >= netstandard2.0
+      System.Text.Encodings.Web (>= 8.0) - restriction: >= netstandard2.0
+    Microsoft.AspNetCore.Http.Features (5.0.17) - restriction: && (< net10.0) (>= net8.0)
+      Microsoft.Extensions.Primitives (>= 5.0.1) - restriction: || (>= net461) (>= netstandard2.0)
+      System.IO.Pipelines (>= 5.0.2) - restriction: || (>= net461) (>= netstandard2.0)
+    Microsoft.AspNetCore.Mvc.Testing (11.0.1)
+      Microsoft.AspNetCore.TestHost (>= 11.0.1) - restriction: >= net11.0
+      Microsoft.Extensions.DependencyModel (>= 11.0.1) - restriction: >= net11.0
+      Microsoft.Extensions.Hosting (>= 11.0.1) - restriction: >= net11.0
+    Microsoft.AspNetCore.TestHost (11.0.1) - restriction: >= net11.0
+    Microsoft.Bcl.AsyncInterfaces (11.0.1) - restriction: || (&& (< net10.0) (>= net8.0)) (&& (>= net462) (>= net8.0)) (&& (>= net8.0) (< netstandard2.1)) (>= netstandard2.0)
+      System.Threading.Tasks.Extensions (>= 4.6.3) - restriction: || (>= net462) (&& (>= netstandard2.0) (< netstandard2.1))
+    Microsoft.Build.Framework (18.13.1) - restriction: >= net11.0
+      Microsoft.NET.StringTools (18.13.1) - restriction: >= netstandard2.0
+    Microsoft.CodeAnalysis.Analyzers (5.12) - restriction: >= net11.0
+    Microsoft.CodeAnalysis.Common (5.12) - restriction: >= net11.0
+      Microsoft.CodeAnalysis.Analyzers (>= 5.9) - restriction: >= netstandard2.0
+    Microsoft.CodeAnalysis.CSharp (5.12) - restriction: >= net11.0
+      Microsoft.CodeAnalysis.Analyzers (>= 5.9) - restriction: >= netstandard2.0
+      Microsoft.CodeAnalysis.Common (5.12) - restriction: >= netstandard2.0
+    Microsoft.CodeAnalysis.CSharp.Workspaces (5.12) - restriction: >= net11.0
+      Humanizer.Core (>= 2.14.1) - restriction: >= netstandard2.0
+      Microsoft.CodeAnalysis.Analyzers (>= 5.9) - restriction: >= netstandard2.0
+      Microsoft.CodeAnalysis.Common (5.12) - restriction: >= netstandard2.0
+      Microsoft.CodeAnalysis.CSharp (5.12) - restriction: >= netstandard2.0
+      Microsoft.CodeAnalysis.Workspaces.Common (5.12) - restriction: >= netstandard2.0
+      System.Composition (>= 10.0.10) - restriction: >= netstandard2.0
+    Microsoft.CodeAnalysis.Workspaces.Common (5.12) - restriction: >= net11.0
+      Humanizer.Core (>= 2.14.1) - restriction: >= netstandard2.0
+      Microsoft.CodeAnalysis.Analyzers (>= 5.9) - restriction: >= netstandard2.0
+      Microsoft.CodeAnalysis.Common (5.12) - restriction: >= netstandard2.0
+      System.Composition (>= 10.0.10) - restriction: >= netstandard2.0
+    Microsoft.CodeAnalysis.Workspaces.MSBuild (5.12) - restriction: >= net11.0
+      Humanizer.Core (>= 2.14.1) - restriction: || (>= net10.0) (>= net472)
+      Microsoft.Build.Framework (>= 18.7.1) - restriction: || (>= net10.0) (>= net472)
+      Microsoft.CodeAnalysis.Analyzers (>= 5.9) - restriction: || (>= net10.0) (>= net472)
+      Microsoft.CodeAnalysis.Workspaces.Common (5.12) - restriction: || (>= net10.0) (>= net472)
+      Microsoft.Extensions.DependencyInjection (>= 10.0.10) - restriction: || (>= net10.0) (>= net472)
+      Microsoft.Extensions.Logging (>= 10.0.10) - restriction: || (>= net10.0) (>= net472)
+      Microsoft.Extensions.Logging.Abstractions (>= 10.0.10) - restriction: || (>= net10.0) (>= net472)
+      Microsoft.Extensions.Options (>= 10.0.10) - restriction: || (>= net10.0) (>= net472)
+      Microsoft.Extensions.Primitives (>= 10.0.10) - restriction: || (>= net10.0) (>= net472)
+      Microsoft.VisualStudio.SolutionPersistence (>= 1.0.52) - restriction: || (>= net10.0) (>= net472)
+      System.Composition (>= 10.0.10) - restriction: || (>= net10.0) (>= net472)
+    Microsoft.DiaSymReader (3.0.1) - restriction: >= netstandard2.0
+    Microsoft.EntityFrameworkCore (11.0.1)
+      Microsoft.EntityFrameworkCore.Abstractions (>= 11.0.1 < 12.0.0-a) - restriction: >= net11.0
+      Microsoft.EntityFrameworkCore.Analyzers (>= 11.0.1 < 12.0.0-a) - restriction: >= net11.0
+      Microsoft.Extensions.Caching.Memory (>= 11.0.1) - restriction: >= net11.0
+      Microsoft.Extensions.Logging (>= 11.0.1) - restriction: >= net11.0
+    Microsoft.EntityFrameworkCore.Abstractions (11.0.1) - restriction: >= net11.0
+    Microsoft.EntityFrameworkCore.Analyzers (11.0.1) - restriction: >= net11.0
+    Microsoft.EntityFrameworkCore.Design (11.0.1)
+      Humanizer.Core (>= 3.0.10) - restriction: >= net11.0
+      Microsoft.Build.Framework (>= 18.9.6) - restriction: >= net11.0
+      Microsoft.CodeAnalysis.CSharp (>= 5.9) - restriction: >= net11.0
+      Microsoft.CodeAnalysis.CSharp.Workspaces (>= 5.9) - restriction: >= net11.0
+      Microsoft.CodeAnalysis.Workspaces.MSBuild (>= 5.9) - restriction: >= net11.0
+      Microsoft.EntityFrameworkCore.Relational (>= 11.0.1 < 12.0.0-a) - restriction: >= net11.0
+      Microsoft.Extensions.Caching.Memory (>= 11.0.1) - restriction: >= net11.0
+      Microsoft.Extensions.DependencyModel (>= 11.0.1) - restriction: >= net11.0
+      Microsoft.Extensions.Logging (>= 11.0.1) - restriction: >= net11.0
+      Mono.TextTemplating (>= 3.0) - restriction: >= net11.0
+    Microsoft.EntityFrameworkCore.Relational (11.0.1)
+      Microsoft.EntityFrameworkCore (>= 11.0.1 < 12.0.0-a) - restriction: >= net11.0
+      Microsoft.Extensions.Caching.Memory (>= 11.0.1) - restriction: >= net11.0
+      Microsoft.Extensions.Logging (>= 11.0.1) - restriction: >= net11.0
+    Microsoft.Extensions.ApiDescription.Server (11.0.1)
+    Microsoft.Extensions.Caching.Memory (11.0.1) - restriction: >= net11.0
+    Microsoft.Extensions.Configuration (11.0.1) - restriction: >= net8.0
+    Microsoft.Extensions.Configuration.Abstractions (11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (>= net10.0) (>= net462)) (&& (>= net10.0) (< netstandard2.1)) (&& (< net10.0) (>= net8.0)) (&& (>= net462) (>= net8.0)) (&& (>= net8.0) (< netstandard2.1)) (>= netstandard2.0)
+      Microsoft.Extensions.Primitives (>= 11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+    Microsoft.Extensions.Configuration.Binder (11.0.1) - restriction: >= net11.0
+      Microsoft.Extensions.Configuration (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+    Microsoft.Extensions.Configuration.CommandLine (11.0.1) - restriction: >= net11.0
+      Microsoft.Extensions.Configuration (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+    Microsoft.Extensions.Configuration.EnvironmentVariables (11.0.1) - restriction: >= net8.0
+      Microsoft.Extensions.Configuration (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+    Microsoft.Extensions.Configuration.FileExtensions (11.0.1) - restriction: >= net11.0
+      Microsoft.Extensions.Configuration (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.FileProviders.Physical (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+    Microsoft.Extensions.Configuration.Json (11.0.1) - restriction: >= net11.0
+      Microsoft.Extensions.Configuration (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Configuration.FileExtensions (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+    Microsoft.Extensions.Configuration.UserSecrets (11.0.1) - restriction: >= net11.0
+      Microsoft.Extensions.Configuration.Json (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.FileProviders.Physical (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+    Microsoft.Extensions.DependencyInjection (11.0.1) - restriction: >= net8.0
+    Microsoft.Extensions.DependencyInjection.Abstractions (11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (>= net10.0) (>= net462)) (&& (>= net10.0) (< netstandard2.1)) (>= net8.0)
+    Microsoft.Extensions.DependencyModel (11.0.1) - restriction: >= netstandard2.0
+    Microsoft.Extensions.Diagnostics (11.0.1) - restriction: >= net11.0
+      Microsoft.Extensions.Configuration (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Options.ConfigurationExtensions (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+    Microsoft.Extensions.Diagnostics.Abstractions (11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (>= net10.0) (>= net462)) (&& (>= net10.0) (< netstandard2.1)) (&& (< net10.0) (>= net8.0)) (&& (>= net462) (>= net8.0)) (&& (>= net8.0) (< netstandard2.1))
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      Microsoft.Extensions.Options (>= 11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      System.Buffers (>= 4.6.1) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      System.Diagnostics.DiagnosticSource (>= 11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      System.Memory (>= 4.6.3) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+    Microsoft.Extensions.FileProviders.Abstractions (11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (>= net10.0) (>= net462)) (&& (>= net10.0) (< netstandard2.1)) (&& (< net10.0) (>= net8.0)) (&& (>= net462) (>= net8.0)) (&& (>= net8.0) (< netstandard2.1))
+      Microsoft.Extensions.Primitives (>= 11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+    Microsoft.Extensions.FileProviders.Physical (11.0.1) - restriction: >= net11.0
+      Microsoft.Extensions.FileSystemGlobbing (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+    Microsoft.Extensions.FileSystemGlobbing (11.0.1) - restriction: >= net11.0
+    Microsoft.Extensions.Hosting (11.0.1) - restriction: >= net11.0
+      Microsoft.Extensions.Configuration (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Configuration.Binder (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Configuration.CommandLine (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Configuration.EnvironmentVariables (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Configuration.FileExtensions (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Configuration.Json (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Configuration.UserSecrets (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.DependencyInjection (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Diagnostics (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.FileProviders.Physical (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Logging (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Logging.Configuration (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Logging.Console (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Logging.Debug (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Logging.EventLog (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Logging.EventSource (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+    Microsoft.Extensions.Hosting.Abstractions (11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= net8.0)) (&& (>= net462) (>= net8.0)) (>= netstandard2.0)
+      Microsoft.Extensions.Configuration.Abstractions (>= 11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= netstandard2.1)) (>= net462) (&& (>= netstandard2.0) (< netstandard2.1))
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= netstandard2.1)) (>= net462) (&& (>= netstandard2.0) (< netstandard2.1))
+      Microsoft.Extensions.Diagnostics.Abstractions (>= 11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= netstandard2.1)) (>= net462) (&& (>= netstandard2.0) (< netstandard2.1))
+      Microsoft.Extensions.FileProviders.Abstractions (>= 11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= netstandard2.1)) (>= net462) (&& (>= netstandard2.0) (< netstandard2.1))
+      Microsoft.Extensions.Logging.Abstractions (>= 11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= netstandard2.1)) (>= net462) (&& (>= netstandard2.0) (< netstandard2.1))
+    Microsoft.Extensions.Logging (11.0.1) - restriction: >= net8.0
+      Microsoft.Extensions.DependencyInjection (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+    Microsoft.Extensions.Logging.Abstractions (11.0.1) - restriction: || (&& (>= net10.0) (>= net462)) (&& (>= net10.0) (< netstandard2.1)) (>= netstandard2.0)
+    Microsoft.Extensions.Logging.Configuration (11.0.1) - restriction: >= net8.0
+      Microsoft.Extensions.Configuration (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Configuration.Binder (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Logging (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Options.ConfigurationExtensions (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+    Microsoft.Extensions.Logging.Console (11.0.1) - restriction: >= net11.0
+      Microsoft.Extensions.Logging (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Logging.Configuration (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+    Microsoft.Extensions.Logging.Debug (11.0.1) - restriction: >= net11.0
+      Microsoft.Extensions.Logging (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+    Microsoft.Extensions.Logging.EventLog (11.0.1) - restriction: >= net11.0
+      Microsoft.Extensions.Logging (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      Microsoft.Extensions.Logging.Configuration (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      System.Diagnostics.EventLog (>= 11.0.1) - restriction: || (>= net10.0) (&& (< net462) (>= netstandard2.0))
+    Microsoft.Extensions.Logging.EventSource (11.0.1) - restriction: >= net11.0
+      Microsoft.Extensions.Logging (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+    Microsoft.Extensions.ObjectPool (11.0.1) - restriction: >= net8.0
+    Microsoft.Extensions.Options (11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (>= net10.0) (>= net462)) (&& (>= net10.0) (< netstandard2.1)) (>= net8.0)
+    Microsoft.Extensions.Options.ConfigurationExtensions (11.0.1) - restriction: >= net11.0
+      Microsoft.Extensions.Configuration.Binder (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+    Microsoft.Extensions.Primitives (11.0.1) - restriction: || (&& (>= net10.0) (>= net462)) (&& (>= net10.0) (< netstandard2.1)) (>= net8.0)
+    Microsoft.Identity.Client (4.93) - restriction: >= netstandard2.0
+      Microsoft.IdentityModel.Abstractions (>= 8.14) - restriction: || (>= net462) (>= netstandard2.0)
+      System.Diagnostics.DiagnosticSource (>= 6.0.1) - restriction: || (>= net462) (&& (>= net8.0) (< net8.0-android) (< net8.0-ios)) (&& (< net8.0) (>= netstandard2.0))
+      System.Formats.Asn1 (>= 8.0.1) - restriction: || (>= net462) (&& (< net8.0) (>= netstandard2.0))
+      System.Security.Cryptography.Cng (>= 5.0) - restriction: && (< net462) (< net8.0) (>= netstandard2.0)
+      System.Text.Json (>= 6.0.10) - restriction: || (>= net462) (&& (< net8.0) (>= netstandard2.0))
+      System.ValueTuple (>= 4.5) - restriction: && (>= net462) (< net472)
+    Microsoft.Identity.Client.Extensions.Msal (4.93) - restriction: >= netstandard2.0
+      Microsoft.Identity.Client (>= 4.93) - restriction: >= netstandard2.0
+      System.IO.FileSystem.AccessControl (>= 5.0) - restriction: && (< net8.0) (>= netstandard2.0)
+      System.Security.Cryptography.ProtectedData (>= 4.5) - restriction: >= netstandard2.0
+    Microsoft.IdentityModel.Abstractions (8.25) - restriction: >= netstandard2.0
+    Microsoft.NET.StringTools (18.13.1) - restriction: >= net11.0
+    Microsoft.NETCore.Platforms (7.0.4) - restriction: || (&& (>= monoandroid) (>= netcoreapp2.0) (< netstandard1.3)) (&& (>= monoandroid) (>= netcoreapp2.1) (< netstandard1.3)) (&& (< monoandroid) (>= netcoreapp2.0) (< netcoreapp2.1)) (&& (>= monotouch) (>= netcoreapp2.0)) (&& (>= monotouch) (>= netcoreapp2.1)) (&& (>= net461) (>= netcoreapp2.0)) (&& (>= net461) (>= netcoreapp2.1)) (&& (>= netcoreapp2.0) (< netcoreapp2.1) (>= xamarinios)) (&& (>= netcoreapp2.0) (< netcoreapp2.1) (>= xamarinmac)) (&& (>= netcoreapp2.0) (< netcoreapp2.1) (>= xamarintvos)) (&& (>= netcoreapp2.0) (< netcoreapp2.1) (>= xamarinwatchos)) (&& (>= netcoreapp2.0) (>= uap10.1)) (&& (< netcoreapp2.0) (>= netcoreapp2.1)) (&& (>= netcoreapp2.1) (< netcoreapp3.0)) (&& (>= netcoreapp2.1) (>= uap10.1))
+    Microsoft.Testing.Extensions.CodeCoverage (18.12) - restriction: >= netstandard2.0
+      Microsoft.Bcl.AsyncInterfaces (>= 10.0.10) - restriction: && (< net8.0) (>= netstandard2.0)
+      Microsoft.DiaSymReader (>= 2.2.10) - restriction: >= netstandard2.0
+      Microsoft.Extensions.DependencyModel (>= 10.0.10) - restriction: >= netstandard2.0
+      Microsoft.Testing.Platform (>= 2.5) - restriction: >= netstandard2.0
+      Mono.Cecil (>= 0.11.6) - restriction: >= netstandard2.0
+      System.Buffers (>= 4.6.1) - restriction: && (< net8.0) (>= netstandard2.0)
+      System.IO.Pipelines (>= 10.0.10) - restriction: >= netstandard2.0
+      System.Memory (>= 4.6.3) - restriction: && (< net8.0) (>= netstandard2.0)
+      System.Reflection.Metadata (>= 8.0.1) - restriction: && (< net8.0) (>= netstandard2.0)
+      System.Runtime.CompilerServices.Unsafe (>= 6.1.2) - restriction: && (< net8.0) (>= netstandard2.0)
+      System.Text.Encodings.Web (>= 10.0.10) - restriction: >= netstandard2.0
+      System.Text.Json (>= 10.0.10) - restriction: >= netstandard2.0
+      System.Threading.Tasks.Extensions (>= 4.6.3) - restriction: && (< net8.0) (>= netstandard2.0)
+    Microsoft.Testing.Extensions.Telemetry (2.5.3) - restriction: >= netstandard2.0
+      Microsoft.ApplicationInsights (>= 2.23) - restriction: >= netstandard2.0
+      Microsoft.Testing.Platform (>= 2.5.3 < 3.0) - restriction: >= netstandard2.0
+      System.Diagnostics.DiagnosticSource (>= 6.0) - restriction: && (< net8.0) (>= netstandard2.0)
+    Microsoft.Testing.Extensions.TrxReport (2.5.3) - restriction: >= netstandard2.0
+      Microsoft.Testing.Extensions.TrxReport.Abstractions (>= 2.5.3) - restriction: >= netstandard2.0
+      Microsoft.Testing.Platform (>= 2.5.3 < 3.0) - restriction: >= netstandard2.0
+    Microsoft.Testing.Extensions.TrxReport.Abstractions (2.5.3) - restriction: >= netstandard2.0
+      Microsoft.Testing.Platform (>= 2.5.3 < 3.0) - restriction: >= netstandard2.0
+    Microsoft.Testing.Platform (2.5.3) - restriction: >= netstandard2.0
+    Microsoft.Testing.Platform.MSBuild (2.5.3) - restriction: >= netstandard2.0
+      Microsoft.Testing.Platform (>= 2.5.3 < 3.0) - restriction: >= netstandard2.0
+    Microsoft.VisualStudio.SolutionPersistence (1.0.52) - restriction: >= net11.0
+    Mono.Cecil (0.11.6) - restriction: >= netstandard2.0
+    Mono.TextTemplating (3.0) - restriction: >= net11.0
+      System.CodeDom (>= 6.0) - restriction: || (&& (< net472) (>= netstandard2.0)) (>= net6.0)
+    NodaTime (3.3.7)
+      System.Runtime.CompilerServices.Unsafe (>= 6.1.2) - restriction: && (< net8.0) (>= netstandard2.0)
+    NodaTime.Serialization.SystemTextJson (1.4)
+      NodaTime (>= 3.0 < 4.0) - restriction: >= netstandard2.0
+      System.Text.Json (>= 8.0.5) - restriction: && (< net6.0) (>= netstandard2.0)
+    Npgsql (11.0) - restriction: >= net10.0
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 11.0) - restriction: >= net10.0
+      Microsoft.Extensions.Logging.Abstractions (>= 11.0) - restriction: >= net10.0
+    Npgsql.EntityFrameworkCore.PostgreSQL (11.0)
+      Microsoft.EntityFrameworkCore (>= 11.0 < 12.0) - restriction: >= net11.0
+      Microsoft.EntityFrameworkCore.Relational (>= 11.0 < 12.0) - restriction: >= net11.0
+      Npgsql (>= 11.0) - restriction: >= net11.0
+    Npgsql.EntityFrameworkCore.PostgreSQL.NodaTime (11.0)
+      Npgsql.EntityFrameworkCore.PostgreSQL (>= 11.0) - restriction: >= net11.0
+      Npgsql.NodaTime (>= 11.0) - restriction: >= net11.0
+    Npgsql.NodaTime (11.0)
+      NodaTime (>= 3.3.7) - restriction: >= net10.0
+      Npgsql (>= 11.0) - restriction: >= net10.0
+    OpenTelemetry (1.21) - restriction: >= net8.0
+      Microsoft.Extensions.Configuration.EnvironmentVariables (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+      Microsoft.Extensions.Configuration.EnvironmentVariables (>= 11.0) - restriction: || (&& (< net10.0) (>= netstandard2.1)) (>= net11.0) (>= net462) (&& (>= netstandard2.0) (< netstandard2.1))
+      Microsoft.Extensions.Diagnostics.Abstractions (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+      Microsoft.Extensions.Diagnostics.Abstractions (>= 11.0) - restriction: || (&& (< net10.0) (>= netstandard2.1)) (>= net462) (&& (>= netstandard2.0) (< netstandard2.1))
+      Microsoft.Extensions.Logging.Configuration (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+      Microsoft.Extensions.Logging.Configuration (>= 11.0) - restriction: || (&& (< net10.0) (>= netstandard2.1)) (>= net11.0) (>= net462) (&& (>= netstandard2.0) (< netstandard2.1))
+      OpenTelemetry.Api.ProviderBuilderExtensions (>= 1.21) - restriction: || (>= net462) (>= netstandard2.0)
+    OpenTelemetry.Api (1.21) - restriction: >= net8.0
+      System.Diagnostics.DiagnosticSource (>= 11.0) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+    OpenTelemetry.Api.ProviderBuilderExtensions (1.21) - restriction: >= net8.0
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+      Microsoft.Extensions.DependencyInjection.Abstractions (>= 11.0) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      OpenTelemetry.Api (>= 1.21) - restriction: || (>= net462) (>= netstandard2.0)
+    OpenTelemetry.Exporter.OpenTelemetryProtocol (1.21) - restriction: >= net8.0
+      OpenTelemetry (>= 1.21) - restriction: || (>= net462) (>= netstandard2.0)
+    OpenTelemetry.Extensions.Hosting (1.21) - restriction: >= netstandard2.0
+      Microsoft.Extensions.Hosting.Abstractions (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+      Microsoft.Extensions.Hosting.Abstractions (>= 11.0) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      OpenTelemetry (>= 1.21) - restriction: || (>= net462) (>= netstandard2.0)
+    OpenTelemetry.Instrumentation.AspNetCore (1.21) - restriction: >= net8.0
+      Microsoft.AspNetCore.Http.Abstractions (>= 2.1.1 < 6.0) - restriction: && (< net10.0) (>= netstandard2.0)
+      Microsoft.AspNetCore.Http.Features (>= 2.1.1 < 6.0) - restriction: && (< net10.0) (>= netstandard2.0)
+      Microsoft.Extensions.Configuration (>= 11.0) - restriction: && (< net10.0) (>= netstandard2.0)
+      Microsoft.Extensions.Options (>= 11.0) - restriction: && (< net10.0) (>= netstandard2.0)
+      OpenTelemetry.Api.ProviderBuilderExtensions (>= 1.21 < 2.0) - restriction: >= netstandard2.0
+      System.Text.Encodings.Web (>= 4.7.2) - restriction: && (< net10.0) (>= netstandard2.0)
+    OpenTelemetry.Instrumentation.Http (1.21) - restriction: >= net8.0
+      Microsoft.Extensions.Configuration (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+      Microsoft.Extensions.Configuration (>= 11.0) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net11.0) (>= net462)
+      Microsoft.Extensions.Options (>= 10.0) - restriction: && (>= net10.0) (< net11.0)
+      Microsoft.Extensions.Options (>= 11.0) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      OpenTelemetry.Api.ProviderBuilderExtensions (>= 1.21 < 2.0) - restriction: || (>= net462) (>= netstandard2.0)
+    OpenTelemetry.PersistentStorage.Abstractions (1.3) - restriction: >= netstandard2.0
+      System.Memory (>= 4.5.5) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+    OpenTelemetry.PersistentStorage.FileSystem (1.3) - restriction: >= netstandard2.0
+      OpenTelemetry.PersistentStorage.Abstractions (>= 1.3) - restriction: || (>= net462) (>= netstandard2.0)
+      System.Memory (>= 4.5.5) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+    Riok.Mapperly (4.3.1)
+    SharpGrip.FluentValidation.AutoValidation.Endpoints (2.0)
+      SharpGrip.FluentValidation.AutoValidation.Shared (>= 2.0) - restriction: >= net8.0
+    SharpGrip.FluentValidation.AutoValidation.Shared (2.0) - restriction: >= net8.0
+      FluentValidation (>= 10.0) - restriction: >= net8.0
+    System.Buffers (4.6.1) - restriction: || (&& (>= monoandroid) (< netstandard1.3) (>= netstandard2.0)) (&& (>= monotouch) (>= netstandard2.0)) (&& (< net10.0) (>= net8.0)) (&& (< net46) (< netcoreapp2.0) (>= netstandard2.0)) (&& (>= net462) (>= net8.0)) (&& (>= net462) (>= netstandard2.0)) (&& (< net8.0) (>= netstandard2.0)) (&& (< net8.0) (>= xamarinios)) (&& (< net8.0) (>= xamarinmac)) (&& (< netcoreapp2.1) (>= netstandard2.0) (< netstandard2.1))
+    System.ClientModel (1.17) - restriction: >= netstandard2.0
+      Microsoft.Extensions.Configuration.Abstractions (>= 10.0.10) - restriction: >= netstandard2.0
+      Microsoft.Extensions.Hosting.Abstractions (>= 10.0.10) - restriction: >= netstandard2.0
+      Microsoft.Extensions.Logging.Abstractions (>= 10.0.10) - restriction: >= netstandard2.0
+      System.Diagnostics.DiagnosticSource (>= 10.0.10) - restriction: || (&& (< net10.0) (>= net9.0)) (&& (>= net8.0) (< net9.0)) (&& (< net8.0) (>= netstandard2.0))
+      System.Memory.Data (>= 10.0.10) - restriction: >= netstandard2.0
+      System.Net.ServerSentEvents (>= 10.0.10) - restriction: || (&& (< net10.0) (>= net9.0)) (&& (>= net8.0) (< net9.0)) (&& (< net8.0) (>= netstandard2.0))
+      System.Text.Json (>= 10.0.10) - restriction: || (&& (< net10.0) (>= net9.0)) (&& (>= net8.0) (< net9.0)) (&& (< net8.0) (>= netstandard2.0))
+    System.CodeDom (11.0.1) - restriction: >= net11.0
+    System.Collections.Immutable (11.0.1) - restriction: || (&& (>= net10.0) (< net8.0)) (&& (>= net462) (>= netstandard2.0)) (&& (< net8.0) (>= netstandard2.0))
+      System.Memory (>= 4.6.3) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      System.Runtime.CompilerServices.Unsafe (>= 6.1.2) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+    System.CommandLine (3.0.1) - restriction: >= net8.0
+      System.Memory (>= 4.6.3) - restriction: && (< net10.0) (>= netstandard2.0)
+    System.Composition (11.0.1) - restriction: >= net11.0
+      System.Composition.AttributedModel (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      System.Composition.Convention (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      System.Composition.Hosting (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      System.Composition.Runtime (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      System.Composition.TypedParts (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+    System.Composition.AttributedModel (11.0.1) - restriction: >= net11.0
+    System.Composition.Convention (11.0.1) - restriction: >= net11.0
+      System.Composition.AttributedModel (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+    System.Composition.Hosting (11.0.1) - restriction: >= net11.0
+      System.Composition.Runtime (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+    System.Composition.Runtime (11.0.1) - restriction: >= net11.0
+    System.Composition.TypedParts (11.0.1) - restriction: >= net11.0
+      System.Composition.AttributedModel (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      System.Composition.Hosting (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+      System.Composition.Runtime (>= 11.0.1) - restriction: || (>= net462) (>= netstandard2.0)
+    System.Diagnostics.DiagnosticSource (11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (>= net10.0) (>= net462)) (&& (>= net10.0) (< netstandard2.1)) (&& (< net10.0) (>= net8.0)) (&& (>= net462) (>= net8.0)) (&& (>= net462) (>= netstandard2.0)) (&& (>= net8.0) (< net8.0-android) (< net8.0-ios)) (&& (>= net8.0) (< netstandard2.1)) (&& (< net8.0) (>= netstandard2.0))
+      System.Memory (>= 4.6.3) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      System.Runtime.CompilerServices.Unsafe (>= 6.1.2) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+    System.Diagnostics.EventLog (11.0.1) - restriction: >= net11.0
+    System.Formats.Asn1 (11.0.1) - restriction: || (&& (>= net462) (>= netstandard2.0)) (&& (< net8.0) (>= netcoreapp3.0) (< xamarinios) (< xamarinmac) (< xamarintvos) (< xamarinwatchos)) (&& (< net8.0) (>= netstandard2.0))
+      System.Memory (>= 4.6.3) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      System.ValueTuple (>= 4.6.2) - restriction: >= net462
+    System.IO.FileSystem.AccessControl (5.0) - restriction: && (< net8.0) (>= netstandard2.0)
+      System.Buffers (>= 4.5.1) - restriction: || (&& (>= monoandroid) (< netstandard1.3)) (>= monotouch) (&& (< net46) (< netcoreapp2.0) (>= netstandard2.0)) (>= xamarinios) (>= xamarinmac) (>= xamarintvos) (>= xamarinwatchos)
+      System.Memory (>= 4.5.4) - restriction: || (&& (< monoandroid) (>= netcoreapp2.0) (< netcoreapp2.1) (< xamarinios) (< xamarinmac) (< xamarintvos) (< xamarinwatchos)) (&& (< net46) (< netcoreapp2.0) (>= netstandard2.0) (< xamarinios) (< xamarinmac) (< xamarintvos) (< xamarinwatchos)) (>= uap10.1)
+      System.Security.AccessControl (>= 5.0) - restriction: || (&& (>= monoandroid) (< netstandard1.3)) (&& (< monoandroid) (< net46) (>= netstandard1.3) (< netstandard2.0)) (&& (< monoandroid) (>= netcoreapp2.0)) (>= monotouch) (&& (>= net46) (< netstandard2.0)) (&& (< net46) (< netcoreapp2.0) (>= netstandard2.0)) (>= net461) (>= netcoreapp2.1) (>= uap10.1) (>= xamarinios) (>= xamarinmac) (>= xamarintvos) (>= xamarinwatchos)
+      System.Security.Principal.Windows (>= 5.0) - restriction: || (&& (>= monoandroid) (< netstandard1.3)) (&& (< monoandroid) (< net46) (>= netstandard1.3) (< netstandard2.0)) (&& (< monoandroid) (>= netcoreapp2.0)) (>= monotouch) (&& (>= net46) (< netstandard2.0)) (&& (< net46) (< netcoreapp2.0) (>= netstandard2.0)) (>= net461) (>= netcoreapp2.1) (>= uap10.1) (>= xamarinios) (>= xamarinmac) (>= xamarintvos) (>= xamarinwatchos)
+    System.IO.Hashing (11.0.1) - restriction: >= net8.0
+      System.Buffers (>= 4.6.1) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      System.Memory (>= 4.6.3) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+    System.IO.Pipelines (11.0.1) - restriction: || (&& (>= net10.0) (< net8.0)) (&& (< net10.0) (>= net8.0)) (&& (>= net461) (>= net8.0)) (&& (>= net462) (>= net8.0)) (&& (>= net8.0) (< net9.0)) (>= netstandard2.0)
+      System.Buffers (>= 4.6.1) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      System.Memory (>= 4.6.3) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      System.Threading.Tasks.Extensions (>= 4.6.3) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+    System.Memory (4.6.3) - restriction: || (&& (< monoandroid) (>= netcoreapp2.0) (< netcoreapp2.1) (< xamarinios) (< xamarinmac) (< xamarintvos) (< xamarinwatchos)) (&& (< net10.0) (< net462) (>= netstandard2.0)) (&& (< net10.0) (>= net8.0)) (&& (< net46) (< netcoreapp2.0) (>= netstandard2.0) (< xamarinios) (< xamarinmac) (< xamarintvos) (< xamarinwatchos)) (&& (>= net462) (>= net8.0)) (&& (>= net462) (>= netstandard2.0)) (&& (< net8.0) (>= netstandard2.0)) (&& (>= netstandard2.0) (>= uap10.1))
+      System.Buffers (>= 4.6.1) - restriction: || (>= net462) (&& (< netcoreapp2.1) (>= netstandard2.0) (< netstandard2.1))
+      System.Numerics.Vectors (>= 4.6.1) - restriction: || (>= net462) (&& (< netcoreapp2.1) (>= netstandard2.0) (< netstandard2.1))
+      System.Runtime.CompilerServices.Unsafe (>= 6.1.2) - restriction: || (>= net462) (&& (< netcoreapp2.1) (>= netstandard2.0) (< netstandard2.1))
+    System.Memory.Data (11.0.1) - restriction: >= netstandard2.0
+      System.Memory (>= 4.6.3) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      System.Text.Json (>= 11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+    System.Net.ServerSentEvents (11.0.1) - restriction: || (&& (< net10.0) (>= net9.0)) (&& (>= net8.0) (< net9.0)) (&& (< net8.0) (>= netstandard2.0))
+      Microsoft.Bcl.AsyncInterfaces (>= 11.0.1) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      System.Memory (>= 4.6.3) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      System.Threading.Tasks.Extensions (>= 4.6.3) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+    System.Numerics.Vectors (4.6.1) - restriction: || (&& (>= net462) (>= netstandard2.0)) (&& (< net8.0) (>= netstandard2.0)) (&& (< netcoreapp2.1) (>= netstandard2.0) (< netstandard2.1))
+    System.Reactive (7.0)
+      System.Threading.Tasks.Extensions (>= 4.6.3) - restriction: || (>= net472) (&& (< net8.0) (>= netstandard2.0)) (>= uap10.1)
+    System.Reflection.Metadata (11.0.1) - restriction: && (< net8.0) (>= netstandard2.0)
+      System.Collections.Immutable (>= 11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+    System.Runtime.CompilerServices.Unsafe (6.1.2) - restriction: || (&& (< net10.0) (>= net8.0)) (&& (>= net462) (>= net8.0)) (&& (>= net462) (>= netstandard2.0)) (&& (>= net462) (>= uap10.1)) (>= net472) (&& (< net8.0) (>= netstandard2.0)) (&& (< netcoreapp2.1) (>= netstandard2.0) (< netstandard2.1)) (&& (>= netstandard2.0) (>= uap10.1))
+    System.Security.AccessControl (6.0.1) - restriction: || (&& (>= monoandroid) (< netstandard1.3) (>= netstandard2.0)) (&& (< monoandroid) (< net8.0) (>= netcoreapp2.0)) (&& (>= monotouch) (>= netstandard2.0)) (&& (< net46) (< netcoreapp2.0) (>= netstandard2.0)) (&& (>= net461) (>= netstandard2.0)) (&& (< net8.0) (>= netcoreapp2.1)) (&& (< net8.0) (>= netstandard2.0) (>= xamarintvos)) (&& (< net8.0) (>= netstandard2.0) (>= xamarinwatchos)) (&& (< net8.0) (>= xamarinios)) (&& (< net8.0) (>= xamarinmac)) (&& (>= netstandard2.0) (>= uap10.1))
+      System.Security.Principal.Windows (>= 5.0) - restriction: || (>= net461) (&& (< net6.0) (>= netstandard2.0))
+    System.Security.Cryptography.Cng (5.0) - restriction: && (< net462) (< net8.0) (>= netstandard2.0)
+      Microsoft.NETCore.Platforms (>= 5.0) - restriction: && (< monoandroid) (>= netcoreapp2.0) (< netcoreapp2.1) (< netstandard2.1) (< xamarintvos) (< xamarinwatchos)
+      System.Formats.Asn1 (>= 5.0) - restriction: && (>= netcoreapp3.0) (< xamarinios) (< xamarinmac) (< xamarintvos) (< xamarinwatchos)
+    System.Security.Cryptography.ProtectedData (11.0.1) - restriction: >= netstandard2.0
+      System.Memory (>= 4.6.3) - restriction: && (< net10.0) (< net462) (>= netstandard2.0)
+    System.Security.Principal.Windows (5.0) - restriction: || (&& (>= monoandroid) (< netstandard1.3) (>= netstandard2.0)) (&& (< monoandroid) (< net6.0) (>= netcoreapp2.0)) (&& (< monoandroid) (< net8.0) (>= netcoreapp2.0)) (&& (>= monotouch) (>= netstandard2.0)) (&& (< net46) (< netcoreapp2.0) (>= netstandard2.0)) (&& (>= net461) (>= netcoreapp2.0)) (&& (>= net461) (>= netcoreapp2.1)) (&& (>= net461) (>= netstandard2.0)) (&& (>= net461) (>= xamarinios)) (&& (>= net461) (>= xamarinmac)) (&& (< net6.0) (>= netcoreapp2.1)) (&& (< net6.0) (>= netstandard2.0) (>= xamarintvos)) (&& (< net6.0) (>= netstandard2.0) (>= xamarinwatchos)) (&& (< net6.0) (>= xamarinios)) (&& (< net6.0) (>= xamarinmac)) (&& (< net8.0) (>= netcoreapp2.1)) (&& (< net8.0) (>= netstandard2.0) (>= xamarintvos)) (&& (< net8.0) (>= netstandard2.0) (>= xamarinwatchos)) (&& (< net8.0) (>= xamarinios)) (&& (< net8.0) (>= xamarinmac)) (&& (>= netstandard2.0) (>= uap10.1))
+      Microsoft.NETCore.Platforms (>= 5.0) - restriction: || (&& (>= netcoreapp2.0) (< netcoreapp2.1)) (&& (>= netcoreapp2.1) (< netcoreapp3.0))
+    System.Text.Encodings.Web (11.0.1) - restriction: || (&& (>= net10.0) (< net8.0)) (&& (< net10.0) (>= net8.0)) (&& (>= net462) (>= net8.0)) (>= netstandard2.0)
+      System.Buffers (>= 4.6.1) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      System.Memory (>= 4.6.3) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      System.Runtime.CompilerServices.Unsafe (>= 6.1.2) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+    System.Text.Json (11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= net8.0)) (>= netstandard2.0)
+      Microsoft.Bcl.AsyncInterfaces (>= 11.0.1) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      System.Buffers (>= 4.6.1) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      System.IO.Pipelines (>= 11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      System.Memory (>= 4.6.3) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      System.Runtime.CompilerServices.Unsafe (>= 6.1.2) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      System.Text.Encodings.Web (>= 11.0.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      System.Threading.Tasks.Extensions (>= 4.6.3) - restriction: || (&& (< net10.0) (>= netstandard2.0)) (>= net462)
+      System.ValueTuple (>= 4.6.2) - restriction: >= net462
+    System.Threading.Channels (11.0.1) - restriction: || (&& (< net10.0) (>= net8.0)) (&& (< net8.0) (>= netstandard2.0))
+      Microsoft.Bcl.AsyncInterfaces (>= 11.0.1) - restriction: || (>= net462) (&& (>= netstandard2.0) (< netstandard2.1))
+      System.Threading.Tasks.Extensions (>= 4.6.3) - restriction: || (>= net462) (&& (>= netstandard2.0) (< netstandard2.1))
+    System.Threading.Tasks.Extensions (4.6.3) - restriction: || (&& (< net10.0) (>= net8.0)) (&& (>= net462) (>= net8.0)) (&& (>= net462) (>= netstandard2.0)) (>= net472) (&& (>= net8.0) (< netstandard2.1)) (&& (< net8.0) (>= netstandard2.0)) (&& (>= netstandard2.0) (< netstandard2.1)) (>= uap10.1)
+      System.Runtime.CompilerServices.Unsafe (>= 6.1.2) - restriction: || (>= net462) (&& (< netcoreapp2.1) (>= netstandard2.0) (< netstandard2.1))
+    System.ValueTuple (4.6.2) - restriction: || (&& (>= net462) (>= net8.0)) (&& (>= net462) (>= netstandard2.0))
+    TUnit (1.92.1)
+      Microsoft.Testing.Extensions.CodeCoverage (>= 18.12) - restriction: >= netstandard2.0
+      Microsoft.Testing.Extensions.Telemetry (>= 2.5.3) - restriction: >= netstandard2.0
+      Microsoft.Testing.Extensions.TrxReport (>= 2.5.3) - restriction: >= netstandard2.0
+      System.Text.Json (>= 10.0.16) - restriction: || (&& (< net10.0) (>= net8.0)) (&& (< net8.0) (>= netstandard2.0))
+      System.Threading.Tasks.Extensions (>= 4.6.3) - restriction: && (< net8.0) (>= netstandard2.0)
+      TUnit.Assertions (>= 1.92.1) - restriction: >= netstandard2.0
+      TUnit.Engine (>= 1.92.1) - restriction: >= netstandard2.0
+    TUnit.AspNetCore (1.92.1)
+      TUnit (>= 1.92.1) - restriction: >= net8.0
+      TUnit.AspNetCore.Core (>= 1.92.1) - restriction: >= net8.0
+    TUnit.AspNetCore.Core (1.92.1) - restriction: >= net8.0
+      Microsoft.AspNetCore.Mvc.Testing (>= 8.0.34) - restriction: && (< net10.0) (>= net8.0)
+      Microsoft.AspNetCore.Mvc.Testing (>= 10.0.16) - restriction: && (>= net10.0) (< net11.0)
+      Microsoft.AspNetCore.Mvc.Testing (>= 11.0.1) - restriction: >= net11.0
+      OpenTelemetry.Extensions.Hosting (>= 1.20.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= net8.0))
+      OpenTelemetry.Extensions.Hosting (>= 1.21) - restriction: >= net11.0
+      OpenTelemetry.Instrumentation.AspNetCore (>= 1.20.2) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= net8.0))
+      OpenTelemetry.Instrumentation.AspNetCore (>= 1.21) - restriction: >= net11.0
+      OpenTelemetry.Instrumentation.Http (>= 1.20.2) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= net8.0))
+      OpenTelemetry.Instrumentation.Http (>= 1.21) - restriction: >= net11.0
+      TUnit.Core (>= 1.92.1) - restriction: >= net8.0
+      TUnit.Logging.Microsoft (>= 1.92.1) - restriction: >= net8.0
+      TUnit.OpenTelemetry (>= 1.92.1) - restriction: >= net8.0
+    TUnit.Assertions (1.92.1) - restriction: >= netstandard2.0
+      Microsoft.Bcl.AsyncInterfaces (>= 9.0.10) - restriction: && (< net8.0) (>= netstandard2.0)
+      System.Collections.Immutable (>= 9.0) - restriction: && (< net8.0) (>= netstandard2.0)
+      System.Text.Json (>= 9.0) - restriction: && (< net8.0) (>= netstandard2.0)
+      System.Threading.Tasks.Extensions (>= 4.6.3) - restriction: && (< net8.0) (>= netstandard2.0)
+    TUnit.Core (1.92.1) - restriction: >= netstandard2.0
+    TUnit.Engine (1.92.1) - restriction: >= netstandard2.0
+      Microsoft.Testing.Extensions.TrxReport.Abstractions (>= 2.5.3) - restriction: >= netstandard2.0
+      Microsoft.Testing.Platform (>= 2.5.3) - restriction: >= netstandard2.0
+      Microsoft.Testing.Platform.MSBuild (>= 2.5.3) - restriction: >= netstandard2.0
+      System.Threading.Channels (>= 9.0) - restriction: || (&& (< net10.0) (>= net8.0)) (&& (< net8.0) (>= netstandard2.0))
+      System.Threading.Tasks.Extensions (>= 4.6.3) - restriction: && (< net8.0) (>= netstandard2.0)
+      TUnit.Core (>= 1.92.1) - restriction: >= netstandard2.0
+    TUnit.Logging.Microsoft (1.92.1) - restriction: >= net8.0
+      Microsoft.Extensions.Logging (>= 8.0.1) - restriction: && (< net10.0) (>= net8.0)
+      Microsoft.Extensions.Logging (>= 10.0.16) - restriction: && (>= net10.0) (< net11.0)
+      Microsoft.Extensions.Logging (>= 11.0.1) - restriction: >= net11.0
+      TUnit.Core (>= 1.92.1) - restriction: >= net8.0
+    TUnit.OpenTelemetry (1.92.1) - restriction: >= net8.0
+      OpenTelemetry (>= 1.20.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= net8.0))
+      OpenTelemetry (>= 1.21) - restriction: >= net11.0
+      OpenTelemetry.Exporter.OpenTelemetryProtocol (>= 1.20.1) - restriction: || (&& (>= net10.0) (< net11.0)) (&& (< net10.0) (>= net8.0))
+      OpenTelemetry.Exporter.OpenTelemetryProtocol (>= 1.21) - restriction: >= net11.0
+      TUnit.Core (>= 1.92.1) - restriction: >= net8.0
+    Yarp.ReverseProxy (2.3) - restriction: >= net8.0
+      System.IO.Hashing (>= 8.0) - restriction: >= net6.0
+    ZeroQL (8.0)
+
+GROUP tools
+NUGET
+  remote: https://www.nuget.org/api/v2
+    CSharpier (1.4.3)
+    dotnet-ef (11.0.1)
+    dotnet-reportgenerator-globaltool (5.6.3)
+    Paket (12.0.2)
+    ZeroQL.Cli (8.1.0-preview.1)

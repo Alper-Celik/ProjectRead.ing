@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 Alper Çelik <alper@alper-celik.dev>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later OR Apache-2.0
+
+# Mostly Ai Generated - Start
+
+# @dotnet_sdk is the nix-built SDK wrapped by rules_dotnet's own repository
+# rule (see MODULE.bazel); its generated BUILD declares the filegroups, the
+# import_dll targets and the dotnet_toolchain. Only the wrappers for the two
+# toolchain types live here, one pair per supported exec architecture: the
+# flake output is built for the host system, so the same repo serves both.
+toolchain(
+    name = "nix_dotnet_x86_64",
+    exec_compatible_with = [
+        "@platforms//os:linux",
+        "@platforms//cpu:x86_64",
+    ],
+    toolchain = "@dotnet_sdk//:dotnet_toolchain",
+    toolchain_type = "@rules_dotnet//dotnet/toolchain:toolchain_type",
+)
+
+# rules_dotnet's own tools (compiler worker, resx, ...) resolve the bootstrap
+# type; the same nix SDK serves it, matching the version their module pins.
+toolchain(
+    name = "nix_dotnet_bootstrap_x86_64",
+    exec_compatible_with = [
+        "@platforms//os:linux",
+        "@platforms//cpu:x86_64",
+    ],
+    toolchain = "@dotnet_sdk//:dotnet_toolchain",
+    toolchain_type = "@rules_dotnet//dotnet/toolchain:bootstrap_toolchain_type",
+)
+
+# The aarch64-linux host. @platforms//cpu:arm64 aliases :aarch64, so this
+# matches whatever label Bazel's host detection reports on such a machine.
+toolchain(
+    name = "nix_dotnet_arm64",
+    exec_compatible_with = [
+        "@platforms//os:linux",
+        "@platforms//cpu:arm64",
+    ],
+    toolchain = "@dotnet_sdk//:dotnet_toolchain",
+    toolchain_type = "@rules_dotnet//dotnet/toolchain:toolchain_type",
+)
+
+toolchain(
+    name = "nix_dotnet_bootstrap_arm64",
+    exec_compatible_with = [
+        "@platforms//os:linux",
+        "@platforms//cpu:arm64",
+    ],
+    toolchain = "@dotnet_sdk//:dotnet_toolchain",
+    toolchain_type = "@rules_dotnet//dotnet/toolchain:bootstrap_toolchain_type",
+)
+# Mostly Ai Generated - End

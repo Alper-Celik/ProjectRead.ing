@@ -1,0 +1,25 @@
+--- a/dotnet/private/common.bzl
++++ b/dotnet/private/common.bzl
+@@ -1554,13 +1554,17 @@
+             # A batch file carries on past a failed command, hence `|| exit /b 1`.
+             script_body.append("if not exist \"{dir}\" @mkdir \"{dir}\" >NUL || exit /b 1".format(dir = _batch_path(dst.dirname)))
+             script_body.append("@copy /Y \"{src}\" \"{dst}\" >NUL || exit /b 1".format(src = _batch_path(src.path), dst = _batch_path(dst.path)))
+-        else:
++        elif src.basename in executables:
++            # A symlink cannot carry a mode of its own, so a file that needs
++            # its executable bit set is copied by the script below instead.
+             script_body.append("mkdir -p {dir} && cp -f {src} {dst}".format(dir = shell.quote(dst.dirname), src = shell.quote(src.path), dst = shell.quote(dst.path)))
++            script_body.append("chmod +x {dst}".format(dst = shell.quote(dst.path)))
++        else:
++            # A plain copy needs no tools, so it is a native symlink action.
++            actions.symlink(output = dst, target_file = src)
+ 
+-            if src.basename in executables:
+-                script_body.append("chmod +x {dst}".format(dst = shell.quote(dst.path)))
+-
+-    if len(outputs) > 0:
++    # Only the copies the symlink action cannot express run through a script.
++    if len(script_body) > (1 if is_windows else 2):
+         copy_script = actions.declare_file(script_name + (".bat" if is_windows else ".sh"))
+         actions.write(
+             output = copy_script,

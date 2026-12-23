@@ -1,0 +1,42 @@
+source https://www.nuget.org/api/v2
+
+nuget EFCore.CheckConstraints ~> 11
+nuget EFCore.NamingConventions ~> 11
+nuget FluentValidation ~> 12
+nuget FluentValidation.DependencyInjectionExtensions ~> 12
+nuget Geralt ~> 4
+nuget GreenDonut ~> 16
+nuget GreenDonut.Abstractions ~> 16
+nuget GreenDonut.Data.EntityFramework ~> 16
+nuget HotChocolate.AspNetCore ~> 16
+nuget HotChocolate.AspNetCore.Authorization ~> 16
+nuget HotChocolate.AspNetCore.CommandLine ~> 16
+nuget HotChocolate.Data ~> 16
+nuget HotChocolate.Types.Analyzers ~> 16
+nuget HotChocolate.Types.NodaTime ~> 16
+nuget LinqKit.Microsoft.EntityFrameworkCore ~> 11
+nuget Microsoft.AspNetCore.Mvc.Testing ~> 11
+nuget Microsoft.EntityFrameworkCore ~> 11
+nuget Microsoft.EntityFrameworkCore.Design ~> 11
+nuget Microsoft.EntityFrameworkCore.Relational ~> 11
+nuget Microsoft.Extensions.ApiDescription.Server ~> 11
+nuget NodaTime ~> 3
+nuget NodaTime.Serialization.SystemTextJson ~> 1
+nuget Npgsql.EntityFrameworkCore.PostgreSQL ~> 11
+nuget Npgsql.EntityFrameworkCore.PostgreSQL.NodaTime ~> 11
+nuget Npgsql.NodaTime ~> 11
+nuget Riok.Mapperly ~> 4
+nuget SharpGrip.FluentValidation.AutoValidation.Endpoints ~> 2
+nuget System.Reactive ~> 7
+nuget TUnit ~> 1
+nuget TUnit.AspNetCore ~> 1
+nuget ZeroQL ~> 8
+
+group tools
+  source https://www.nuget.org/api/v2
+  nuget paket ~> 12 
+  nuget zeroql.cli ~> 8 prerelease
+  nuget csharpier ~> 1
+  nuget dotnet-ef ~> 11
+  nuget dotnet-reportgenerator-globaltool ~> 5
+  
