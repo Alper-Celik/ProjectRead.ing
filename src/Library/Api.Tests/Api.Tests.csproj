@@ -15,9 +15,15 @@ SPDX-License-Identifier: AGPL-3.0-or-later OR Apache-2.0
     <GenerateSelfRegisteredExtensions>false</GenerateSelfRegisteredExtensions>
     <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
     <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
+    <ZeroQLOnBuildTriggerEnabled>False</ZeroQLOnBuildTriggerEnabled>
+    <ZeroQlClientFile>$(MSBuildThisFileDirectory)../../../bazel-bin/src/Library/Api.Tests/zeroql_client.cs</ZeroQlClientFile>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\Api\Api.csproj" />
+    <Compile Include="$(ZeroQlClientFile)" Link="zeroql_client.cs" />
   </ItemGroup>
+  <Target Name="GenerateZeroQlClient" BeforeTargets="BeforeCompile">
+    <Exec Command="bazel build //src/Library/Api.Tests:generate_zeroql_client" WorkingDirectory="$(MSBuildThisFileDirectory)../../.." />
+  </Target>
   <Import Project="../../../.paket/Paket.Restore.targets" />
 </Project>
