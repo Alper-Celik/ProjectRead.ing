@@ -1,0 +1,35 @@
+--- a/dotnet/private/rules/nuget/nuget_archive.bzl
++++ b/dotnet/private/rules/nuget/nuget_archive.bzl
+@@ -207,7 +207,9 @@
+     elif len(parts) == 4:
+         _add_language_analyzer(groups, parts[2], file)
+     elif len(parts) == 5:
+-        groups["analyzers_by_roslyn"].setdefault(parts[3], {}).setdefault(parts[2], []).append(file)
++        # Key by the Roslyn version (parts[1]) so that the variant selection
++        # below sees one key per version; parts[2] is the constant "dotnet".
++        groups["analyzers_by_roslyn"].setdefault(parts[3], {}).setdefault(parts[1], []).append(file)
+ 
+ def _add_language_analyzer(groups, language, file):
+     group = groups["analyzers"].get("dotnet/%s" % language)
+@@ -240,14 +242,17 @@
+     return order
+ 
+ # The Roslyn an analyzer was built against. The SDK takes the newest version the
+-# running compiler can load; rules_dotnet does not know that version, so it takes
+-# the lowest, which every compiler can load.
++# running compiler can load; rules_dotnet does not know that version, so upstream
++# takes the lowest, which every compiler can load. This build has one compiler,
++# whose Roslyn loads the newest, and the lowest loses features generators need:
++# Mapperly wires required-member support only into its roslyn4.4 and newer
++# builds.
+ # See https://github.com/dotnet/sdk/issues/20355.
+ def _resolve_roslyn_analyzers(groups):
+     for (language, by_version) in groups["analyzers_by_roslyn"].items():
+-        lowest = sorted(by_version.keys(), key = _roslyn_order)[0]
++        newest = sorted(by_version.keys(), key = _roslyn_order)[-1]
+ 
+-        for file in by_version[lowest]:
++        for file in by_version[newest]:
+             _add_language_analyzer(groups, language, file)
+ 
+ def _process_portable_runtimes_file(group, parts, file):

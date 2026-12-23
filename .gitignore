@@ -494,3 +494,6 @@ $RECYCLE.BIN/
 
 # Local file provider blob storage
 BlobStorage*/
+
+# Bazel convenience symlinks and output roots
+bazel-*

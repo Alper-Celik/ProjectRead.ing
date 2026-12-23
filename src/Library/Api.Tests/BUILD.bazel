@@ -1,0 +1,75 @@
+# SPDX-FileCopyrightText: 2026 Alper Çelik <alper@alper-celik.dev>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later OR Apache-2.0
+
+load("@bazel_skylib//rules:run_binary.bzl", "run_binary")
+load("@rules_dotnet//dotnet:defs.bzl", "csharp_binary", "dotnet_content_files")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+
+filegroup(
+    name = "api_deps_json",
+    srcs = ["//src/Library/Api:server"],
+    output_group = "deps_json",
+)
+
+dotnet_content_files(
+    name = "mvc_test_content",
+    srcs = [
+        ":api_deps_json",
+        "//src/Library/Api:appsettings.Development.json",
+        "//src/Library/Api:appsettings.json",
+    ],
+)
+
+csharp_binary(
+    name = "server_tests_bin",
+    srcs = glob(
+        ["**/*.cs"],
+        exclude = [
+            "obj/**",
+            "bin/**",
+        ],
+    ) + [":zeroql_client.cs"],
+    content_files = [":mvc_test_content"],
+    nullable = "warnings",
+    project_sdk = "web",
+    target_frameworks = ["net11.0"],
+    deps = [
+        "//src/Library/Api:server",
+        "@paket.main//microsoft.entityframeworkcore.relational",
+        "@paket.main//tunit.aspnetcore",
+        "@paket.main//zeroql",
+    ],
+)
+
+sh_test(
+    name = "server_tests",
+    srcs = ["run_tests_bazel.sh"],
+    args = [
+        "$(rootpath @ci_services//:bin)",
+        "$(rootpath :server_tests_bin)",
+    ],
+    data = [
+        ":server_tests_bin",
+        "@ci_services//:bin",
+    ],
+)
+
+run_binary(
+    name = "generate_zeroql_client",
+    srcs = [
+        ":config.zeroql.json",
+        "//src/Library/Api:schema.graphqls",
+    ],
+    outs = ["zeroql_client.cs"],
+    args = [
+        "generate",
+        "--config",
+        "$(location :config.zeroql.json)",
+        "--schema",
+        "$(location //src/Library/Api:schema.graphqls)",
+        "--output",
+        "$(location :zeroql_client.cs)",
+    ],
+    tool = "@paket.tools//zeroql.cli/tools:zeroql",
+)
