@@ -5,7 +5,7 @@
 using System.Linq.Expressions;
 using NodaTime;
 
-namespace Api.Auth.Models;
+namespace Server.Auth.Models;
 
 public interface ITokenTime
 {

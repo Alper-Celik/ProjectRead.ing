@@ -4,9 +4,9 @@
 
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using Api.Utils;
+using Server.Utils;
 
-namespace Api.Auth.Models;
+namespace Server.Auth.Models;
 
 [Table("remote_services")]
 public class RemoteService : IEntityMetadata

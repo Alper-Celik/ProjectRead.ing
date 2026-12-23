@@ -2,12 +2,12 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Api.Database;
-using Api.Files.Models;
 using Microsoft.EntityFrameworkCore;
 using NodaTime;
+using Server.Database;
+using Server.Files.Models;
 
-namespace Api.Files.FileProviders;
+namespace Server.Files.FileProviders;
 
 public class UserFileRouter(
     IServiceProvider services,
@@ -140,28 +140,26 @@ public class UserFileRouter(
         CancellationToken ct
     )
     {
-        var fr =
-            await db
-                .FileRecords.Include(fr => fr.FileProviderBackendConfig)
-                .FirstOrDefaultAsync(
-                    fr =>
-                        fr.OwnerId == ownerId
-                        && fr.Id == id
-                        && (
-                            fr.FileProviderBackendConfig.OwnerId == ownerId
-                            || fr.FileProviderBackendConfig.InstanceWide
-                        ),
-                    ct
-                )
+        var fr = await db
+            .FileRecords.Include(fr => fr.FileProviderBackendConfig)
+            .FirstOrDefaultAsync(
+                fr =>
+                    fr.OwnerId == ownerId
+                    && fr.Id == id
+                    && (
+                        fr.FileProviderBackendConfig.OwnerId == ownerId
+                        || fr.FileProviderBackendConfig.InstanceWide
+                    ),
+                ct
+            )
             ?? throw new ArgumentException("file doesn't exist");
 
-        var fileProvider =
-            await fileProviderFactory.New(
-                services,
-                fr.FileProviderBackendConfig.ProviderId,
-                fr.FileProviderBackendConfig.ProviderConfig,
-                fr.FileProviderBackendConfig.EncryptedSecrets
-            ) ?? throw new NullReferenceException();
+        var fileProvider = await fileProviderFactory.New(
+            services,
+            fr.FileProviderBackendConfig.ProviderId,
+            fr.FileProviderBackendConfig.ProviderConfig,
+            fr.FileProviderBackendConfig.EncryptedSecrets
+        ) ?? throw new NullReferenceException();
 
         if (
             !await fileProvider.SetFileAsync(

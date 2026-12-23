@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-namespace Api.Auth.Models;
+namespace Server.Auth.Models;
 
 [Flags]
 public enum UserPermissionBits : long

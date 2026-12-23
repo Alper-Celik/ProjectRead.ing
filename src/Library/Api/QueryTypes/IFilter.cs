@@ -4,7 +4,7 @@
 
 using System.Linq.Expressions;
 
-namespace Api.QueryTypes;
+namespace Server.QueryTypes;
 
 public interface IFilter<T>
 {

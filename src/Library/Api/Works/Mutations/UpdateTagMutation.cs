@@ -3,20 +3,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 // Mostly Ai Generated - Start
-using Api.Auth.Handlers;
-using Api.Auth.Models;
-using Api.Auth.Utils;
-using Api.Database;
-using Api.Database.Utils;
-using Api.Utils;
-using Api.Works.Models;
-using Api.Works.Queries;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using NodaTime;
 using Npgsql;
+using Server.Auth.Handlers;
+using Server.Auth.Models;
+using Server.Auth.Utils;
+using Server.Database;
+using Server.Database.Utils;
+using Server.Utils;
+using Server.Works.Models;
+using Server.Works.Queries;
 
-namespace Api.Works.Mutations;
+namespace Server.Works.Mutations;
 
 [MutationType]
 public static partial class UpdateTagMutations

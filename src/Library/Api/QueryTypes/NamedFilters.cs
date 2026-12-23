@@ -2,10 +2,10 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Api.Works.Models;
 using NodaTime;
+using Server.Works.Models;
 
-namespace Api.QueryTypes;
+namespace Server.QueryTypes;
 
 [OneOf]
 public record GuidFilter : EqualityFilter<Guid>;

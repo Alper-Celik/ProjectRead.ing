@@ -6,14 +6,14 @@
 using System.Net;
 using System.Net.Http.Headers;
 using System.Threading.Tasks;
-using Api.Auth.Models;
-using Api.Database;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Server.Auth.Models;
+using Server.Database;
 using ZeroQL;
 using ZeroQL.Client;
 
-namespace Api.Tests;
+namespace Server.Tests;
 
 public class FilesEndpointTests : FilesTestBase
 {

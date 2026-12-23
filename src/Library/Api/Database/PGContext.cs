@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Npgsql;
 
-namespace Api.Database;
+namespace Server.Database;
 
 public partial class PGContext(DbContextOptions options, IConfiguration? config = null)
     : DbContext(options)
@@ -34,9 +34,8 @@ public partial class PGContext(DbContextOptions options, IConfiguration? config 
             .ReplaceService<IModelCacheKeyFactory, SchemaModelCacheKeyFactory>()
             .UseSnakeCaseNamingConvention()
             .UseValidationCheckConstraints()
-            .UseNpgsql(
-                config?.GetConnectionString("PG") ?? "",
-                nopts => nopts.SetPostgresVersion(18, 0).UseNodaTime()
+            .UseNpgsql(config?.GetConnectionString("PG") ?? "", nopts =>
+                nopts.SetPostgresVersion(18, 0).UseNodaTime()
             )
             .WithExpressionExpanding();
 }

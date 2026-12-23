@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using ZeroQL;
 using ZeroQL.Client;
 
-namespace Api.Tests;
+namespace Server.Tests;
 
 public abstract class WorksTestBase : TestInit
 {

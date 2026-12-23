@@ -7,7 +7,7 @@ using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
 using LinqKit;
 
-namespace Api.QueryTypes;
+namespace Server.QueryTypes;
 
 public interface IOneOfFilterMarker;
 

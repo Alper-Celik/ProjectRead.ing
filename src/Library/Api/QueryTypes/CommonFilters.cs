@@ -2,9 +2,9 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Api.Utils;
+using Server.Utils;
 
-namespace Api.QueryTypes;
+namespace Server.QueryTypes;
 
 public record EntityMetadataFilter<T> : OneOfFilter<T>
     where T : IEntityMetadata

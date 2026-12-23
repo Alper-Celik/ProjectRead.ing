@@ -3,12 +3,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 using System.Data;
 using System.Linq.Expressions;
-using Api.Database.Utils;
 using FluentValidation;
 using HotChocolate;
 using Microsoft.EntityFrameworkCore;
+using Server.Database.Utils;
 
-namespace Api.Utils;
+namespace Server.Utils;
 
 public static class ValidatorUtils
 {

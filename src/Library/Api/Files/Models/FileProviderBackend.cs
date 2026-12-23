@@ -4,10 +4,10 @@
 
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
-using Api.Files.FileProviders;
-using Api.Utils;
+using Server.Files.FileProviders;
+using Server.Utils;
 
-namespace Api.Files.Models;
+namespace Server.Files.Models;
 
 public class FileProviderBackendConfig : IEntityMetadata
 {

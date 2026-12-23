@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-namespace Api.Files.FileProviders;
+namespace Server.Files.FileProviders;
 
 public enum FileProviderId
 {

@@ -2,14 +2,14 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Api.Auth.Handlers;
-using Api.Auth.Models;
-using Api.Auth.Utils;
-using Api.Database;
-using Api.Utils;
 using Riok.Mapperly.Abstractions;
+using Server.Auth.Handlers;
+using Server.Auth.Models;
+using Server.Auth.Utils;
+using Server.Database;
+using Server.Utils;
 
-namespace Api.Auth.Queries;
+namespace Server.Auth.Queries;
 
 [QueryType]
 public partial class CurrentUserQueries

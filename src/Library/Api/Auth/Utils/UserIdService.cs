@@ -4,7 +4,7 @@
 
 using System.Security.Claims;
 
-namespace Api.Auth.Utils;
+namespace Server.Auth.Utils;
 
 public interface ICurrentUserId
 {

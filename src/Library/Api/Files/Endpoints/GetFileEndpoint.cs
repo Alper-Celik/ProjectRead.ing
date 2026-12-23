@@ -3,15 +3,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 // Mostly Ai Generated - Start
-using Api.Auth.Handlers;
-using Api.Auth.Models;
-using Api.Auth.Utils;
-using Api.Files.FileProviders;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Net.Http.Headers;
+using Server.Auth.Handlers;
+using Server.Auth.Models;
+using Server.Auth.Utils;
+using Server.Files.FileProviders;
 
-namespace Api.Files.Endpoints;
+namespace Server.Files.Endpoints;
 
 public static class GetFileEndpoint
 {

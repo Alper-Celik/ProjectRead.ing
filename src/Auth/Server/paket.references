@@ -1,0 +1,10 @@
+EFCore.CheckConstraints
+EFCore.NamingConventions
+FluentValidation.DependencyInjectionExtensions
+Microsoft.EntityFrameworkCore.Design
+Npgsql.EntityFrameworkCore.PostgreSQL.NodaTime
+Riok.Mapperly
+Microsoft.Extensions.ApiDescription.Server
+NodaTime.Serialization.SystemTextJson
+System.Reactive
+Microsoft.AspNetCore.OpenApi

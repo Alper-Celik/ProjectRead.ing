@@ -7,7 +7,7 @@ using GreenDonut.Data;
 using LinqKit;
 using Microsoft.EntityFrameworkCore;
 
-namespace Api.Utils;
+namespace Server.Utils;
 
 public static class GeneralUtils
 {
@@ -17,12 +17,8 @@ public static class GeneralUtils
         QueryContext<T> qc
     )
         where T : IEntityMetadata =>
-        query.With(
-            qc with
-            {
-                Selector = null,
-            },
-            sort => sort.Operations.Length == 0 ? sort.AddAscending(t => t.Id) : sort
+        query.With(qc with { Selector = null }, sort =>
+            sort.Operations.Length == 0 ? sort.AddAscending(t => t.Id) : sort
         );
 
     // Mostly Ai Generated - End
@@ -107,15 +103,13 @@ public static class GeneralUtils
             return null;
         }
     }
-    public static T? TryDeserialize<T>(
-        this string doc,
-        JsonSerializerOptions? opt = null
-    )
+
+    public static T? TryDeserialize<T>(this string doc, JsonSerializerOptions? opt = null)
         where T : class
     {
         try
         {
-            return JsonSerializer.Deserialize<T>(doc,opt);
+            return JsonSerializer.Deserialize<T>(doc, opt);
         }
         catch (JsonException)
         {

@@ -5,16 +5,16 @@
 using System.Buffers.Text;
 using System.Net.Http.Headers;
 using System.Threading.Tasks;
-using Api.Auth.Utils;
-using Api.Database;
 using Geralt;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using NodaTime;
+using Server.Auth.Utils;
+using Server.Database;
 using ZeroQL;
 using ZeroQL.Client;
 
-namespace Api.Tests;
+namespace Server.Tests;
 
 public class AuthTests : TestInit
 {
@@ -161,10 +161,8 @@ public class AuthTests : TestInit
                 Password = password ?? "correct horse battery staple",
             },
         };
-        return await client.Mutation(
-            input,
-            static (i, m) =>
-                m.RegisterMutation(i.input, m => m.User(u => u.MetadataAddedAt))
+        return await client.Mutation(input, static (i, m) =>
+            m.RegisterMutation(i.input, m => m.User(u => u.MetadataAddedAt))
         );
     }
 

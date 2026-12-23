@@ -4,18 +4,18 @@
 
 // Mostly Ai Generated - Start
 using System.Threading.Tasks;
-using Api.Database;
-using Api.Utils;
-using Api.Works.Models;
 using HotChocolate;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
+using Server.Database;
+using Server.Utils;
+using Server.Works.Models;
 using ZeroQL;
 using ZeroQL.Client;
-using static Api.Utils.GeneralUtils;
+using static Server.Utils.GeneralUtils;
 using ClientDomainError = ZeroQL.Client.DomainError;
 
-namespace Api.Tests;
+namespace Server.Tests;
 
 public class WorksMutationTests : WorksTestBase
 {
@@ -115,20 +115,18 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.UpdateAuthor(
-                    i.input,
-                    p =>
-                        p.Author(a => new
-                        {
-                            a.Id,
-                            a.DisplayName,
-                            a.FirstName,
-                            a.LastName,
-                            a.PenNames,
-                            a.RowVersion,
-                            a.MetadataAddedAt,
-                            a.MetadataUpdatedAt,
-                        })
+                m.UpdateAuthor(i.input, p =>
+                    p.Author(a => new
+                    {
+                        a.Id,
+                        a.DisplayName,
+                        a.FirstName,
+                        a.LastName,
+                        a.PenNames,
+                        a.RowVersion,
+                        a.MetadataAddedAt,
+                        a.MetadataUpdatedAt,
+                    })
                 )
         );
 
@@ -162,9 +160,8 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.UpdateAuthor(
-                    i.input,
-                    p => p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
+                m.UpdateAuthor(i.input, p =>
+                    p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
                 )
         );
 
@@ -188,9 +185,8 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.UpdateAuthor(
-                    i.input,
-                    p => p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
+                m.UpdateAuthor(i.input, p =>
+                    p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
                 )
         );
 
@@ -338,9 +334,8 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.AddTag(
-                    i.input,
-                    p => p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
+                m.AddTag(i.input, p =>
+                    p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
                 )
         );
 
@@ -369,9 +364,8 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.AddTag(
-                    i.input,
-                    p => p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
+                m.AddTag(i.input, p =>
+                    p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
                 )
         );
 
@@ -393,9 +387,8 @@ public class WorksMutationTests : WorksTestBase
                 input = new AddTagInput { TagName = tagName, TagNamespace = ["genre"] },
             },
             static (i, m) =>
-                m.AddTag(
-                    i.input,
-                    p => p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
+                m.AddTag(i.input, p =>
+                    p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
                 )
         );
 
@@ -445,9 +438,8 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.UpdateTag(
-                    i.input,
-                    p => p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
+                m.UpdateTag(i.input, p =>
+                    p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
                 )
         );
 
@@ -511,18 +503,16 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.UpdateTag(
-                    i.input,
-                    p =>
-                        p.Tag(t => new
-                        {
-                            t.Id,
-                            t.TagName,
-                            t.TagNamespace,
-                            t.RowVersion,
-                            t.MetadataAddedAt,
-                            t.MetadataUpdatedAt,
-                        })
+                m.UpdateTag(i.input, p =>
+                    p.Tag(t => new
+                    {
+                        t.Id,
+                        t.TagName,
+                        t.TagNamespace,
+                        t.RowVersion,
+                        t.MetadataAddedAt,
+                        t.MetadataUpdatedAt,
+                    })
                 )
         );
 
@@ -561,9 +551,8 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.UpdateTag(
-                    i.input,
-                    p => p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
+                m.UpdateTag(i.input, p =>
+                    p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
                 )
         );
 
@@ -615,9 +604,8 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.UpdateTag(
-                    i.input,
-                    p => p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
+                m.UpdateTag(i.input, p =>
+                    p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
                 )
         );
 
@@ -642,9 +630,8 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.UpdateTag(
-                    i.input,
-                    p => p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
+                m.UpdateTag(i.input, p =>
+                    p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
                 )
         );
 
@@ -729,9 +716,8 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.AddWork(
-                    i.input,
-                    p => p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
+                m.AddWork(i.input, p =>
+                    p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
                 )
         );
 
@@ -754,9 +740,8 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.AddWork(
-                    i.input,
-                    p => p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
+                m.AddWork(i.input, p =>
+                    p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
                 )
         );
 
@@ -780,9 +765,8 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.AddWork(
-                    i.input,
-                    p => p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
+                m.AddWork(i.input, p =>
+                    p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
                 )
         );
 
@@ -806,9 +790,8 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.AddWork(
-                    i.input,
-                    p => p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
+                m.AddWork(i.input, p =>
+                    p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
                 )
         );
 
@@ -875,21 +858,19 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.UpdateWork(
-                    i.input,
-                    p =>
-                        p.Work(w => new
-                        {
-                            w.Id,
-                            w.Title,
-                            w.Description,
-                            w.WorkPublishedAt,
-                            w.WorkUpdatedAt,
-                            w.RowVersion,
-                            w.MetadataAddedAt,
-                            w.MetadataUpdatedAt,
-                            Authors = w.Authors(a => new { a.DisplayName }),
-                        })
+                m.UpdateWork(i.input, p =>
+                    p.Work(w => new
+                    {
+                        w.Id,
+                        w.Title,
+                        w.Description,
+                        w.WorkPublishedAt,
+                        w.WorkUpdatedAt,
+                        w.RowVersion,
+                        w.MetadataAddedAt,
+                        w.MetadataUpdatedAt,
+                        Authors = w.Authors(a => new { a.DisplayName }),
+                    })
                 )
         );
 
@@ -960,15 +941,13 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.UpdateWork(
-                    i.input,
-                    p =>
-                        p.Work(w => new
-                        {
-                            w.MetadataAddedAt,
-                            w.MetadataUpdatedAt,
-                            Authors = w.Authors(a => a.DisplayName),
-                        })
+                m.UpdateWork(i.input, p =>
+                    p.Work(w => new
+                    {
+                        w.MetadataAddedAt,
+                        w.MetadataUpdatedAt,
+                        Authors = w.Authors(a => a.DisplayName),
+                    })
                 )
         );
 
@@ -998,9 +977,8 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.UpdateWork(
-                    i.input,
-                    p => p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
+                m.UpdateWork(i.input, p =>
+                    p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
                 )
         );
 
@@ -1024,9 +1002,8 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.UpdateWork(
-                    i.input,
-                    p => p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
+                m.UpdateWork(i.input, p =>
+                    p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
                 )
         );
 
@@ -1051,9 +1028,8 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.UpdateWork(
-                    i.input,
-                    p => p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
+                m.UpdateWork(i.input, p =>
+                    p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
                 )
         );
 
@@ -1078,9 +1054,8 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.UpdateWork(
-                    i.input,
-                    p => p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
+                m.UpdateWork(i.input, p =>
+                    p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
                 )
         );
 
@@ -1106,9 +1081,8 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.UpdateWork(
-                    i.input,
-                    p => p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
+                m.UpdateWork(i.input, p =>
+                    p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
                 )
         );
 
@@ -1134,9 +1108,8 @@ public class WorksMutationTests : WorksTestBase
                 },
             },
             static (i, m) =>
-                m.UpdateWork(
-                    i.input,
-                    p => p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
+                m.UpdateWork(i.input, p =>
+                    p.Errors(e => e.On<ClientDomainError>().Select(x => x.Code))
                 )
         );
 

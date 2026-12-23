@@ -3,20 +3,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 // Mostly Ai Generated - Start
-using Api.Auth.Handlers;
-using Api.Auth.Models;
-using Api.Auth.Utils;
-using Api.Database;
-using Api.Database.Utils;
-using Api.Files.FileProviders;
-using Api.Files.Queries;
-using Api.Utils;
 using FluentValidation;
 using HotChocolate.Types;
 using Microsoft.EntityFrameworkCore;
-using static Api.Utils.ValidatorUtils;
+using Server.Auth.Handlers;
+using Server.Auth.Models;
+using Server.Auth.Utils;
+using Server.Database;
+using Server.Database.Utils;
+using Server.Files.FileProviders;
+using Server.Files.Queries;
+using Server.Utils;
+using static Server.Utils.ValidatorUtils;
 
-namespace Api.Files.Mutations;
+namespace Server.Files.Mutations;
 
 [MutationType]
 public static partial class UploadFileRecordContentMutations

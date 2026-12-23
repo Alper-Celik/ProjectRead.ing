@@ -6,16 +6,16 @@ using System.Buffers.Text;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Unicode;
-using Api.Auth.Models;
-using Api.Auth.Utils;
-using Api.Database;
-using Api.Database.Utils;
-using Api.Utils;
 using FluentValidation;
 using HotChocolate.Authorization;
 using NodaTime;
+using Server.Auth.Models;
+using Server.Auth.Utils;
+using Server.Database;
+using Server.Database.Utils;
+using Server.Utils;
 
-namespace Api.Auth.Mutations;
+namespace Server.Auth.Mutations;
 
 /// <param name="CurrentSecond">Unix timestamp in seconds (GraphQL Long).</param>
 public record LoginInstanceServiceInput(

@@ -4,14 +4,14 @@
 
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using Api.Utils;
 using Microsoft.EntityFrameworkCore;
 // Mostly Ai Generated - Start
 using Riok.Mapperly.Abstractions;
+using Server.Utils;
 
 // Mostly Ai Generated - End
 
-namespace Api.Files.Models;
+namespace Server.Files.Models;
 
 [Table("file_records")]
 [Index(nameof(OwnerId), nameof(FileKind))]

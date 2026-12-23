@@ -2,10 +2,10 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Api.Auth.Models;
 using Microsoft.EntityFrameworkCore;
+using Server.Auth.Models;
 
-namespace Api.Database;
+namespace Server.Database;
 
 public partial class PGContext : DbContext
 {

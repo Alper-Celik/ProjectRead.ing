@@ -4,17 +4,17 @@
 
 using System.ComponentModel.DataAnnotations;
 using System.Text;
-using Api.Auth.Models;
-using Api.Auth.Utils;
-using Api.Database;
-using Api.Database.Utils;
-using Api.Utils;
 using FluentValidation;
 using Geralt;
 using HotChocolate.Authorization;
 using Microsoft.EntityFrameworkCore;
+using Server.Auth.Models;
+using Server.Auth.Utils;
+using Server.Database;
+using Server.Database.Utils;
+using Server.Utils;
 
-namespace Api.Auth.Mutations;
+namespace Server.Auth.Mutations;
 
 public record RegisterInput(
     string Email,

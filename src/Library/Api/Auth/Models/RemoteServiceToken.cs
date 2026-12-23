@@ -6,7 +6,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using NodaTime;
 
-namespace Api.Auth.Models;
+namespace Server.Auth.Models;
 
 [Table("remote_service_tokens")]
 public class RemoteServiceToken : ITokenTime

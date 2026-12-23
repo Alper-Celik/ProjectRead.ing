@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace Api.Tests
+namespace Server.Tests
 {
     [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
     internal static class MicrosoftTestingPlatformApplication
@@ -53,7 +53,7 @@ namespace Api.Tests
             }
 
             global::Microsoft.Testing.Platform.Builder.ITestApplicationBuilder builder = await global::Microsoft.Testing.Platform.Builder.TestApplication.CreateBuilderAsync(args);
-            global::Api.Tests.SelfRegisteredExtensions.AddSelfRegisteredExtensions(builder, args);
+            global::Server.Tests.SelfRegisteredExtensions.AddSelfRegisteredExtensions(builder, args);
             using (global::Microsoft.Testing.Platform.Builder.ITestApplication app = await builder.BuildAsync())
             {
                 return await app.RunAsync();

@@ -4,7 +4,7 @@
 
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Api.Utils;
+namespace Server.Utils;
 
 public interface IDbEntityMetadata : IEntityMetadata
 {

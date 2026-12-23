@@ -25,5 +25,5 @@ SPDX-License-Identifier: AGPL-3.0-or-later OR Apache-2.0
   <Target Name="GenerateZeroQlClient" BeforeTargets="BeforeCompile">
     <Exec Command="bazel build //src/Library/Api.Tests:generate_zeroql_client" WorkingDirectory="$(MSBuildThisFileDirectory)../../.." />
   </Target>
-  <Import Project="../../../.paket/Paket.Restore.targets" />
+  <Import Project="..\..\..\.paket\Paket.Restore.targets" />
 </Project>

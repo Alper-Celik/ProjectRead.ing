@@ -6,7 +6,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using NodaTime;
 
-namespace Api.Auth.Models;
+namespace Server.Auth.Models;
 
 [PrimaryKey(nameof(RemoteServiceId), nameof(UserId))]
 public class RemoteServiceUserPermission : ITokenTime

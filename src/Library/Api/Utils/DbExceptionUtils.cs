@@ -2,11 +2,11 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Api.Database;
 using HotChocolate;
 using Npgsql;
+using Server.Database;
 
-namespace Api.Utils;
+namespace Server.Utils;
 
 public static class DbExceptionUtils
 {

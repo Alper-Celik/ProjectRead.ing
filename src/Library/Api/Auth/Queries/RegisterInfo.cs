@@ -2,11 +2,11 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Api.Database;
 using HotChocolate.Authorization;
-using static Api.Auth.Utils.AuthUtils;
+using Server.Database;
+using static Server.Auth.Utils.AuthUtils;
 
-namespace Api.Auth.Queries;
+namespace Server.Auth.Queries;
 
 public record RegisterInfo(bool CanRegisterAsAdmin);
 

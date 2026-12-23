@@ -10,25 +10,25 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
-using Api.Auth.Models;
-using Api.Auth.Utils;
-using Api.Database;
-using Api.Utils;
 using Geralt;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using NodaTime;
+using Server.Auth.Models;
+using Server.Auth.Utils;
+using Server.Database;
+using Server.Utils;
 using ZeroQL;
 using ZeroQL.Client;
 using IAuthenticationService = Microsoft.AspNetCore.Authentication.IAuthenticationService;
 
-namespace Api.Tests;
+namespace Server.Tests;
 
 /// <summary>
 /// Integration tests for the remote service infra:
-/// <see cref="Api.Auth.Mutations.LoginInstanceServiceMutations"/> (login),
+/// <see cref="Server.Auth.Mutations.LoginInstanceServiceMutations"/> (login),
 /// <see cref="AuthHandler"/> (service token delegation) and the REST files
 /// endpoints accessed through a delegated service identity.
 /// </summary>
@@ -104,7 +104,7 @@ public class RemoteServiceAuthTests : FilesTestBase
         chars[60] = chars[60] == 'A' ? 'B' : 'A';
 
         var result = await LoginInstanceService(client, new string(chars), salt, second);
-        await AssertErrorCode(result, Api.ErrorCodes.INVALID_CREDS);
+        await AssertErrorCode(result, Server.ErrorCodes.INVALID_CREDS);
     }
 
     [Test]

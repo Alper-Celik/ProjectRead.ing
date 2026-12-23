@@ -4,13 +4,13 @@
 
 using System.Linq;
 using System.Text.Json;
-using Api.Database;
-using Api.Files.Endpoints;
-using Api.Files.FileProviders;
-using Api.Files.Models;
 using Microsoft.EntityFrameworkCore;
+using Server.Database;
+using Server.Files.Endpoints;
+using Server.Files.FileProviders;
+using Server.Files.Models;
 
-namespace Api.Files;
+namespace Server.Files;
 
 public class Setup
 {

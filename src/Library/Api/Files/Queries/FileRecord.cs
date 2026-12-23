@@ -3,18 +3,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 // Mostly Ai Generated - Start
-using Api.Auth.Handlers;
-using Api.Auth.Models;
-using Api.Auth.Utils;
-using Api.Database;
-using Api.Utils;
 using GreenDonut.Data;
 using HotChocolate.Types.Pagination;
 using Microsoft.EntityFrameworkCore;
 using Riok.Mapperly.Abstractions;
-using static Api.Files.Queries.FileRecordDataLoaders;
+using Server.Auth.Handlers;
+using Server.Auth.Models;
+using Server.Auth.Utils;
+using Server.Database;
+using Server.Utils;
+using static Server.Files.Queries.FileRecordDataLoaders;
 
-namespace Api.Files.Queries;
+namespace Server.Files.Queries;
 
 [QueryType]
 public static partial class FileRecordQuery

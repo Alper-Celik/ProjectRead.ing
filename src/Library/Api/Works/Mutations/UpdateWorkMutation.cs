@@ -2,19 +2,19 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Api.Auth.Handlers;
-using Api.Auth.Models;
-using Api.Auth.Utils;
-using Api.Database;
-using Api.Database.Utils;
-using Api.Utils;
-using Api.Works.Models;
-using Api.Works.Queries;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
 using NodaTime;
+using Server.Auth.Handlers;
+using Server.Auth.Models;
+using Server.Auth.Utils;
+using Server.Database;
+using Server.Database.Utils;
+using Server.Utils;
+using Server.Works.Models;
+using Server.Works.Queries;
 
-namespace Api.Works.Mutations;
+namespace Server.Works.Mutations;
 
 [MutationType]
 public static partial class UpdateWorkMutations
@@ -110,13 +110,15 @@ public record UpdateWorkInput : IBasicEntityMetadata
             work.WorkUpdatedAt = input.WorkUpdatedAt.Value;
 
         if (input.TagIds.HasValue)
-            work.WorkTag_Works =
-                input.TagIds.Value?.Select(t => new WorkTag_Work(work.Id, t)).ToList()
+            work.WorkTag_Works = input
+                .TagIds.Value?.Select(t => new WorkTag_Work(work.Id, t))
+                .ToList()
                 ?? [];
 
         if (input.AuthorIds.HasValue)
-            work.Work_Authors =
-                input.AuthorIds.Value?.Select(t => new Work_Author(work.Id, t)).ToList()
+            work.Work_Authors = input
+                .AuthorIds.Value?.Select(t => new Work_Author(work.Id, t))
+                .ToList()
                 ?? [];
     }
 }

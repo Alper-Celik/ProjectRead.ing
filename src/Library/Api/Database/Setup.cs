@@ -2,9 +2,9 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Api.Database.Utils;
+using Server.Database.Utils;
 
-namespace Api.Database;
+namespace Server.Database;
 
 public static class Setup
 {

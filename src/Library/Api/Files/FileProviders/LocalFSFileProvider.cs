@@ -6,7 +6,7 @@ using System.Buffers;
 using System.Reactive.Disposables;
 using System.Security.Cryptography;
 
-namespace Api.Files.FileProviders;
+namespace Server.Files.FileProviders;
 
 public record LocalFSFileProviderConfig(string? BasePath);
 

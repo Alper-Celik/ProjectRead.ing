@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using ZeroQL;
 using ZeroQL.Client;
 
-namespace Api.Tests;
+namespace Server.Tests;
 
 public class FilesQueryTests : FilesTestBase
 {

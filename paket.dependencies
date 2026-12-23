@@ -31,6 +31,7 @@ nuget System.Reactive ~> 7
 nuget TUnit ~> 1
 nuget TUnit.AspNetCore ~> 1
 nuget ZeroQL ~> 8
+nuget Microsoft.AspNetCore.OpenApi ~> 11
 
 group tools
   source https://www.nuget.org/api/v2

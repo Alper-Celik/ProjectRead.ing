@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 Alper Çelik <alper@alper-celik.dev>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later OR Apache-2.0
+
+load("@rules_dotnet//dotnet:defs.bzl", "csharp_binary", "dotnet_content_files")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+
+filegroup(
+    name = "api_deps_json",
+    srcs = ["//src/Auth/Server:server"],
+    output_group = "deps_json",
+)
+
+dotnet_content_files(
+    name = "mvc_test_content",
+    srcs = [
+        ":api_deps_json",
+        "//src/Auth/Server:appsettings.Development.json",
+        "//src/Auth/Server:appsettings.json",
+    ],
+)
+
+csharp_binary(
+    name = "server_tests_bin",
+    srcs = glob(
+        ["**/*.cs"],
+        exclude = [
+            "obj/**",
+            "bin/**",
+        ],
+    ),
+    content_files = [":mvc_test_content"],
+    nullable = "warnings",
+    project_sdk = "web",
+    target_frameworks = ["net11.0"],
+    deps = [
+        "//src/Auth/Server:server",
+        "@paket.main//microsoft.entityframeworkcore.relational",
+        "@paket.main//tunit.aspnetcore",
+    ],
+)
+
+sh_test(
+    name = "server_tests",
+    srcs = ["run_tests_bazel.sh"],
+    args = [
+        "$(rootpath @ci_services//:bin)",
+        "$(rootpath :server_tests_bin)",
+    ],
+    data = [
+        ":server_tests_bin",
+        "@ci_services//:bin",
+    ],
+)

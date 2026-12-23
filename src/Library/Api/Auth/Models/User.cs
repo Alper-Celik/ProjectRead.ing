@@ -4,11 +4,11 @@
 
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using Api.Utils;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Server.Utils;
 
-namespace Api.Auth.Models;
+namespace Server.Auth.Models;
 
 [Table("users")]
 [Index(nameof(Email), IsUnique = true)]

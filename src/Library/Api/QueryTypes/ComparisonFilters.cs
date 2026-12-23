@@ -5,7 +5,7 @@
 using System.Linq.Expressions;
 using System.Text.Json.Serialization;
 
-namespace Api.QueryTypes;
+namespace Server.QueryTypes;
 
 [OneOf]
 public record EqualityFilter<T> : OneOfFilter<T>

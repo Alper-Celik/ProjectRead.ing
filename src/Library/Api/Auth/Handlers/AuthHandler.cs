@@ -5,16 +5,16 @@
 using System.Buffers.Text;
 using System.Security.Claims;
 using System.Text.Encodings.Web;
-using Api.Auth.Models;
-using Api.Auth.Utils;
-using Api.Database;
-using Api.Database.Utils;
 using Geralt;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using Server.Auth.Models;
+using Server.Auth.Utils;
+using Server.Database;
+using Server.Database.Utils;
 
-namespace Api.Auth.Handlers;
+namespace Server.Auth.Handlers;
 
 class AuthHandler(
     IOptionsMonitor<AuthenticationSchemeOptions> options,

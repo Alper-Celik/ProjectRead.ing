@@ -4,14 +4,14 @@
 
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using Api.Auth.Models;
-using Api.QueryTypes;
-using Api.Utils;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Riok.Mapperly.Abstractions;
+using Server.Auth.Models;
+using Server.QueryTypes;
+using Server.Utils;
 
-namespace Api.Works.Models;
+namespace Server.Works.Models;
 
 [Table("authors")]
 public class Author : IDbEntityMetadata

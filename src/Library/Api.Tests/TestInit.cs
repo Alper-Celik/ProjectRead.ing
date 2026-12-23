@@ -4,19 +4,19 @@
 
 using System.Text;
 using System.Text.Json;
-using Api.Database;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.Configuration;
+using Server.Database;
 using TUnit.AspNetCore;
 using TUnit.Core.Interfaces;
 using ZeroQL.Client;
 
 [assembly: System.Runtime.Versioning.SupportedOSPlatform("linux")]
 
-namespace Api.Tests;
+namespace Server.Tests;
 
 public class MyWebApplicationFactory : TestWebApplicationFactory<Program> { }
 

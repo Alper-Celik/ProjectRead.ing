@@ -1,28 +1,21 @@
 // SPDX-FileCopyrightText: 2026 Alper Çelik <alper@alper-celik.dev>
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
-global using static Api.Utils.GeneralUtils;
-
+global using static Server.Utils.GeneralUtils;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-
-using Api.Auth.Handlers;
-using Api.Database;
-using Api.Utils;
-
 using FluentValidation;
-
 using HotChocolate.Types.NodaTime;
-
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http.Json;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-
 using NodaTime;
-
+using Server.Auth.Handlers;
+using Server.Database;
+using Server.Utils;
 using SharpGrip.FluentValidation.AutoValidation.Endpoints.Extensions;
 
 [assembly: DataLoaderModule("ProjectReadingDataLoaders")]
@@ -114,10 +107,10 @@ builder
         new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build()
     );
 
-Api.Database.Setup.RegisterServices(builder.Services);
-Api.Auth.Setup.RegisterServices(builder.Services);
+Server.Database.Setup.RegisterServices(builder.Services);
+Server.Auth.Setup.RegisterServices(builder.Services);
 
-Api.Files.Setup.RegisterServices(builder.Services);
+Server.Files.Setup.RegisterServices(builder.Services);
 
 var app = builder.Build();
 
@@ -150,8 +143,8 @@ if (app.Configuration["GRAPHQL_EXPORT"] != "1")
             db.Database.GetService<IDatabaseCreator>();
         await databaseCreator.CreateTablesAsync();
     }
-    await Api.Files.Setup.SeedDb(db, app.Configuration);
-    await Api.Auth.Setup.SeedDb(db, CancellationToken.None);
+    await Server.Files.Setup.SeedDb(db, app.Configuration);
+    await Server.Auth.Setup.SeedDb(db, CancellationToken.None);
 }
 
 app.UseStaticFiles();
@@ -161,12 +154,12 @@ app.MapGraphQL();
 var api = app.MapGroup("/api").AddFluentValidationAutoValidation();
 
 var auth = api.MapGroup("auth");
-Api.Auth.Setup.MapEndpoints(auth);
+Server.Auth.Setup.MapEndpoints(auth);
 
 var works = api.MapGroup("works");
-Api.Works.Setup.MapEndpoints(works);
+Server.Works.Setup.MapEndpoints(works);
 
 var files = api.MapGroup("files");
-Api.Files.Setup.MapEndpoints(files);
+Server.Files.Setup.MapEndpoints(files);
 
 app.RunWithGraphQLCommands(args);

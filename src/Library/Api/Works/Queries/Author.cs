@@ -2,20 +2,20 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Api.Auth.Handlers;
-using Api.Auth.Utils;
-using Api.Database;
-using Api.Utils;
-using Api.Works.Models;
 using GreenDonut.Data;
 using HotChocolate.Types.Pagination;
 using LinqKit;
 using Microsoft.EntityFrameworkCore;
 using Riok.Mapperly.Abstractions;
-using static Api.Works.Queries.AuthorDataLoaders;
-using static Api.Works.Queries.WorkDataLoaders;
+using Server.Auth.Handlers;
+using Server.Auth.Utils;
+using Server.Database;
+using Server.Utils;
+using Server.Works.Models;
+using static Server.Works.Queries.AuthorDataLoaders;
+using static Server.Works.Queries.WorkDataLoaders;
 
-namespace Api.Works.Queries;
+namespace Server.Works.Queries;
 
 [QueryType]
 public static partial class AuthorQuery

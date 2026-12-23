@@ -5,7 +5,7 @@
 using System.Linq.Expressions;
 using LinqKit;
 
-namespace Api.QueryTypes;
+namespace Server.QueryTypes;
 
 public record LogicalFilter<T, FilterType, LogicalFilterType> : OneOfFilter<T>
     where FilterType : IFilter<T>

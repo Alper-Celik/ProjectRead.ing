@@ -4,7 +4,7 @@
 
 using Microsoft.EntityFrameworkCore.Storage;
 
-namespace Api.Database.Utils;
+namespace Server.Database.Utils;
 
 public interface IEFTransactionDIAccessorService : IAsyncDisposable, IDisposable
 {

@@ -4,10 +4,10 @@
 
 using System.Linq.Expressions;
 using System.Text.Json.Serialization;
-using Api.Utils;
 using LinqKit;
+using Server.Utils;
 
-namespace Api.QueryTypes;
+namespace Server.QueryTypes;
 
 public interface IHasConnection<T, U>
 {

@@ -7,7 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq.Expressions;
 using NodaTime;
 
-namespace Api.Auth.Models;
+namespace Server.Auth.Models;
 
 [Table("user_tokens")]
 public class UserTokenEF : ITokenTime

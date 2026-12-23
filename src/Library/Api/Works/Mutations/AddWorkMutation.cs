@@ -1,19 +1,19 @@
 // SPDX-FileCopyrightText: 2026 Alper Çelik <alper@alper-celik.dev>
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
-using Api.Auth.Handlers;
-using Api.Auth.Utils;
-using Api.Database;
-using Api.Database.Utils;
-using Api.Utils;
-using Api.Works.Models;
-using Api.Works.Queries;
 using FluentValidation;
 using NodaTime;
 using Riok.Mapperly.Abstractions;
-using static Api.Utils.ValidatorUtils;
+using Server.Auth.Handlers;
+using Server.Auth.Utils;
+using Server.Database;
+using Server.Database.Utils;
+using Server.Utils;
+using Server.Works.Models;
+using Server.Works.Queries;
+using static Server.Utils.ValidatorUtils;
 
-namespace Api.Works.Mutations;
+namespace Server.Works.Mutations;
 
 [MutationType]
 public static partial class AddWorkMutations

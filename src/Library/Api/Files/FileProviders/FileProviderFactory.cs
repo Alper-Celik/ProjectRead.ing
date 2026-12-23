@@ -4,7 +4,7 @@
 
 using System.Text.Json;
 
-namespace Api.Files.FileProviders;
+namespace Server.Files.FileProviders;
 
 public class FileProviderFactory
 {

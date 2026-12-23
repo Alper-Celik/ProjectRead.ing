@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Reflection;
-using Api.Utils;
+using Server.Utils;
 
 public class GuidNodeSerializer : INodeIdSerializer
 {
@@ -68,7 +68,7 @@ public class GuidNodeSerializer : INodeIdSerializer
             ErrorBuilder
                 .New()
                 .SetMessage("Invalid Id")
-                .SetCode(Api.ErrorCodes.INVALID_ID)
+                .SetCode(Server.ErrorCodes.INVALID_ID)
                 .Build()
         );
     }

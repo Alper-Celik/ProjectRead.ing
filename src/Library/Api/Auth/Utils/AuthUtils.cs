@@ -3,16 +3,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Buffers.Text;
-using Api.Auth.Models;
-using Api.Database;
-using Api.Database.Utils;
 using Geralt;
 using LinqKit;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 using NodaTime;
+using Server.Auth.Models;
+using Server.Database;
+using Server.Database.Utils;
 
-namespace Api.Auth.Utils;
+namespace Server.Auth.Utils;
 
 public static class AuthUtils
 {

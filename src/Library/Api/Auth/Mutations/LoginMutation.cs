@@ -3,16 +3,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Text;
-using Api.Auth.Models;
-using Api.Auth.Utils;
-using Api.Database;
-using Api.Database.Utils;
 using FluentValidation;
 using Geralt;
 using HotChocolate.Authorization;
 using Microsoft.EntityFrameworkCore;
+using Server.Auth.Models;
+using Server.Auth.Utils;
+using Server.Database;
+using Server.Database.Utils;
 
-namespace Api.Auth.Mutations;
+namespace Server.Auth.Mutations;
 
 public record LoginPayload(Queries.User User, string Token);
 

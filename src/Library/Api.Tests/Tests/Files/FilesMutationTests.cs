@@ -9,7 +9,7 @@ using ZeroQL;
 using ZeroQL.Client;
 using ClientDomainError = ZeroQL.Client.DomainError;
 
-namespace Api.Tests;
+namespace Server.Tests;
 
 public class FilesMutationTests : FilesTestBase
 {

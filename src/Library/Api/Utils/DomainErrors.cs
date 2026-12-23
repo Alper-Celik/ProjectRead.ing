@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-namespace Api.Utils;
+namespace Server.Utils;
 
 /// <summary>
 /// An expected failure carrying the error code reported to the client. Throw it wherever the

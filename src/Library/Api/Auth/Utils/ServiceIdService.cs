@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Security.Claims;
-using Api.Auth.Models;
+using Server.Auth.Models;
 
-namespace Api.Auth.Utils;
+namespace Server.Auth.Utils;
 
 public interface ICurrentServiceId
 {

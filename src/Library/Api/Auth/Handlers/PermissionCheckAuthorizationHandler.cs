@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System.Security.Claims;
-using Api.Auth.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Options;
+using Server.Auth.Models;
 
-namespace Api.Auth.Handlers;
+namespace Server.Auth.Handlers;
 
 public class PermissionCheckRequirement(UserPermissionBits permissionBits)
     : IAuthorizationRequirement

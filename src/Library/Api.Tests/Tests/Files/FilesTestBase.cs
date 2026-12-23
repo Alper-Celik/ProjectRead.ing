@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 using ZeroQL;
 using ZeroQL.Client;
 
-namespace Api.Tests;
+namespace Server.Tests;
 
 public abstract class FilesTestBase : WorksTestBase
 {
@@ -51,9 +51,8 @@ public abstract class FilesTestBase : WorksTestBase
         AddFileRecordInput input
     )
     {
-        var result = await client.Mutation(
-            new { input },
-            static (i, m) => m.AddFileRecord(i.input, p => p.FileRecord(f => f.Id))
+        var result = await client.Mutation(new { input }, static (i, m) =>
+            m.AddFileRecord(i.input, p => p.FileRecord(f => f.Id))
         );
         await Assert.That(result.Errors).IsNull().Or.IsEmpty();
         return NodeIdToGuid(result.Data!);
